@@ -1,0 +1,5 @@
+# きれいなURL /recipe/[slug] を recipe-detail.html にフォールバック（静的ホスト用）
+[[redirects]]
+  from = "/recipe/*"
+  to = "/recipe-detail.html?slug=:splat"
+  status = 200

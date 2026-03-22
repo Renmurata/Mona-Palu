@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | Mona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <link rel="stylesheet" href="css/mp-breadcrumbs.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { offwhite: '#FDFCF9', charcoal: '#333333' },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --main-color: #e67e51;
+      --header-bg: #1a1a1a;
+      --header-text: #ffffff;
+      --footer-bg: #f2e8df;
+    }
+    .mp-simple-inner { max-width: 42rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+    .mp-simple-inner h1 { font-weight: 700; font-size: 1.35rem; margin: 0 0 1rem; }
+    .mp-simple-inner p { margin: 0 0 1rem; line-height: 1.75; }
+    .mp-simple-inner p a { color: #e67e51; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  </style>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col">
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth">新規会員登録</a>
+        <button type="button" id="btn_nav_open" class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0" aria-label="メニューを開く" aria-controls="drawer_nav" aria-expanded="false">
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="drawer_overlay" class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="drawer_nav" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button type="button" id="btn_nav_close" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors" aria-label="メニューを閉じる">×</button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 w-full">
+    <div class="mp-simple-inner">
+      <div id="mp-breadcrumb-mount" data-bc='[{"name":"ホーム","path":"index.html"},{"name":"お問い合わせ","path":"contact.html"}]'></div>
+      <h1>お問い合わせ</h1>
+      <p>フォーム・連絡先は現在準備中です。</p>
+      <p><a href="index.html">トップページへ戻る</a></p>
+    </div>
+  </main>
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-global-nav.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script src="js/mp-breadcrumbs.js"></script>
+</body>
+</html>

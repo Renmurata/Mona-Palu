@@ -1,0 +1,57 @@
+/* パンくずリスト（全ページ共通） */
+#mp-breadcrumb-mount,
+.mp-breadcrumb-mount {
+  width: 100%;
+}
+
+.mp-breadcrumbs {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+  padding: 0 0 0.85rem;
+  border-bottom: 1px solid rgba(51, 51, 51, 0.1);
+}
+
+.mp-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem 0.15rem;
+}
+
+.mp-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.mp-breadcrumbs__item + .mp-breadcrumbs__item::before {
+  content: "›";
+  display: inline-block;
+  margin: 0 0.45rem 0 0.15rem;
+  color: rgba(51, 51, 51, 0.4);
+  font-weight: 500;
+  font-size: 0.9em;
+  speak: none;
+}
+
+.mp-breadcrumbs__link {
+  color: #e67e51;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.mp-breadcrumbs__link:hover {
+  border-bottom-color: color-mix(in srgb, #e67e51 55%, transparent);
+  color: #c45c3e;
+}
+
+.mp-breadcrumbs__current {
+  color: rgba(51, 51, 51, 0.88);
+  font-weight: 600;
+}

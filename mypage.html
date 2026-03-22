@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mona Palu マイページ。登録した愛犬カルテの確認とおすすめレシピへ。">
+  <title>マイページ | Mona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-breadcrumbs.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { offwhite: '#FDFCF9', charcoal: '#333333' },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --main-color: #e67e51;
+      --header-bg: #1a1a1a;
+      --header-text: #ffffff;
+    }
+    .mp-my-inner { max-width: 28rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
+    .mp-my-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(44, 24, 16, 0.1);
+      box-shadow: 0 8px 28px rgba(44, 24, 16, 0.06);
+      margin-bottom: 1rem;
+    }
+    .mp-my-welcome {
+      background: linear-gradient(135deg, rgba(230, 126, 81, 0.16), rgba(255, 255, 255, 0.9));
+      border: 1px dashed color-mix(in srgb, #e67e51 35%, transparent);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #c45a32;
+      margin-bottom: 1.25rem;
+      line-height: 1.55;
+    }
+    .mp-my-dl dt { font-size: 0.7rem; font-weight: 700; color: rgba(51, 51, 51, 0.5); margin-top: 0.65rem; }
+    .mp-my-dl dt:first-child { margin-top: 0; }
+    .mp-my-dl dd { font-size: 0.9375rem; font-weight: 600; margin: 0.15rem 0 0; }
+    .mp-my-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0 1.35rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border-radius: 999px;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .mp-my-btn--primary {
+      background: linear-gradient(165deg, #e67e51, #c45a32);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(230, 126, 81, 0.35);
+    }
+    .mp-my-btn--outline {
+      background: transparent;
+      border: 2px solid rgba(44, 24, 16, 0.15);
+      color: rgba(51, 51, 51, 0.7);
+    }
+    .mp-my-pet-card { margin-bottom: 0.85rem; padding: 1rem; border-radius: 0.75rem; border: 1px solid rgba(44, 24, 16, 0.1); background: #faf9f7; }
+    .mp-my-pet-card:last-child { margin-bottom: 0; }
+    .mp-my-pet-card h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.5rem; color: #333; }
+    .mp-my-pet-meta { font-size: 0.8125rem; color: rgba(51, 51, 51, 0.65); margin-bottom: 0.5rem; }
+    .mp-my-batch-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.35rem; font-size: 0.8125rem; }
+    .mp-my-batch-row label { font-weight: 600; color: rgba(51, 51, 51, 0.55); }
+    .mp-my-batch-select { border-radius: 0.5rem; border: 1px solid rgba(44, 24, 16, 0.15); padding: 0.35rem 0.5rem; font-size: 0.8125rem; background: #fff; }
+  </style>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col font-serif">
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth">新規会員登録</a>
+        <button type="button" id="btn_nav_open" class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0" aria-label="メニューを開く" aria-controls="drawer_nav" aria-expanded="false">
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="drawer_overlay" class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="drawer_nav" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button type="button" id="btn_nav_close" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors" aria-label="メニューを閉じる">×</button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 w-full">
+    <div class="mp-my-inner">
+      <div id="mp-breadcrumb-mount" data-bc='[{"name":"ホーム","path":"index.html"},{"name":"マイページ","path":"mypage.html"}]'></div>
+      <script src="js/mp-breadcrumbs.js"></script>
+
+      <h1 class="text-xl font-bold text-charcoal mb-1">マイページ</h1>
+      <p class="text-sm text-charcoal/60 mb-4">登録した家族のカルテの確認（この端末に保存）</p>
+
+      <div id="mp_my_welcome" class="mp-my-welcome hidden" role="status"></div>
+
+      <div id="mp_my_empty" class="mp-my-card hidden">
+        <p class="text-sm leading-relaxed text-charcoal/80 mb-4">まだカルテが登録されていません。30秒で作成できます。</p>
+        <a href="signup.html" class="mp-my-btn mp-my-btn--primary no-underline">会員登録（家族のカルテ）へ</a>
+      </div>
+
+      <div id="mp_my_content" class="hidden">
+        <div class="mp-my-card">
+          <h2 class="text-base font-bold text-charcoal mb-3 border-b border-charcoal/10 pb-2">飼い主様</h2>
+          <dl class="mp-my-dl">
+            <dt>ニックネーム</dt>
+            <dd id="mp_my_nick"></dd>
+            <dt>メール</dt>
+            <dd id="mp_my_email"></dd>
+          </dl>
+        </div>
+        <div class="mp-my-card">
+          <h2 class="text-base font-bold text-charcoal mb-3 border-b border-charcoal/10 pb-2">家族のカルテ</h2>
+          <div id="mp_my_pets_mount"></div>
+          <a href="signup.html?addPet=1" class="mp-my-btn mp-my-btn--outline no-underline mt-3">＋ 新しい家族を登録</a>
+          <p class="text-xs text-charcoal/50 mt-2 mb-0">2頭目以降はこちらから追加できます。先頭の子の情報は「カルテを編集」から変更します。</p>
+        </div>
+        <div id="mp_my_favorites_wrap" class="mp-my-card hidden">
+          <h2 class="text-base font-bold text-charcoal mb-3 border-b border-charcoal/10 pb-2" id="mp-my-favorites">
+            保存したレシピ
+          </h2>
+          <p id="mp_my_favorites_empty" class="mp-my-favorites-empty hidden" role="status">
+            まだお気に入りはありません。あの子が喜びそうなレシピを探してみましょう！<br />
+            <a href="recipes.html">あの子のレシピ一覧へ</a>
+          </p>
+          <div id="mp_my_favorites_grid" class="mp-fav-grid hidden"></div>
+        </div>
+        <a href="signup.html" class="mp-my-btn mp-my-btn--outline no-underline">カルテを編集（先頭の子）</a>
+        <a href="recipes.html" class="mp-my-btn mp-my-btn--primary no-underline">おすすめレシピ一覧へ</a>
+        <button type="button" id="mp_my_clear" class="mp-my-btn mp-my-btn--outline">カルテデータをこの端末から削除</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-ingredients.js"></script>
+  <script src="js/mp-global-nav.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script>
+    (function () {
+      var GENDER_LABEL = { male: 'オス', female: 'メス', neutered: '去勢・避妊済み' };
+      var storage = window.MPKarteStorage;
+      var MPP = window.MPPets;
+      var data = storage ? storage.load() : null;
+      var pets = MPP && typeof MPP.getPetsFromData === 'function' ? MPP.getPetsFromData(data) : [];
+
+      function honorificDisplay(name, gender, species) {
+        var n = name ? String(name).trim() : '';
+        if (!n) return 'あの子';
+        if (species === 'cat') return n + 'ちゃん';
+        if (gender === 'male') return n + 'くん';
+        if (gender === 'female') return n + 'ちゃん';
+        if (gender === 'neutered') return n + 'ちゃん';
+        return n;
+      }
+
+      var emptyEl = document.getElementById('mp_my_empty');
+      var contentEl = document.getElementById('mp_my_content');
+      var welcomeEl = document.getElementById('mp_my_welcome');
+      var mount = document.getElementById('mp_my_pets_mount');
+
+      if (!pets.length) {
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (window.MPFavoriteRecipes && typeof MPFavoriteRecipes.renderMypageList === 'function') {
+          MPFavoriteRecipes.renderMypageList();
+        }
+        return;
+      }
+
+      if (contentEl) contentEl.classList.remove('hidden');
+      if (welcomeEl) {
+        var qs = new URLSearchParams(location.search);
+        if (qs.get('welcome') === '1') {
+          welcomeEl.classList.remove('hidden');
+          welcomeEl.textContent =
+            pets.length > 1
+              ? '登録ありがとう！家族みんなの Mona Palu がスタートします。'
+              : '登録ありがとう！今日から「' +
+                honorificDisplay(pets[0].name, pets[0].gender, pets[0].species) +
+                '」専用の Mona Palu がスタートします。';
+        }
+      }
+
+      document.getElementById('mp_my_nick').textContent = (data.owner && data.owner.nickname) || '—';
+      document.getElementById('mp_my_email').textContent = (data.owner && data.owner.email) || '—';
+
+      function formatEstimate(v) {
+        if (v === '0-1') return '1歳未満';
+        if (v === '15+') return '15歳以上';
+        return v + '歳頃';
+      }
+
+      function ageLine(pet) {
+        if (pet.ageLabel) return pet.ageLabel;
+        return '—';
+      }
+
+      if (mount) {
+        mount.innerHTML = '';
+        pets.forEach(function (pet, idx) {
+          var sp = pet.species === 'cat' ? '猫' : '犬';
+          var card = document.createElement('div');
+          card.className = 'mp-my-pet-card';
+          var title = document.createElement('h3');
+          title.textContent = (pet.name || '名前未設定') + '（' + sp + '）';
+          if (idx === 0) {
+            var badge = document.createElement('span');
+            badge.className = 'text-xs font-bold text-[var(--main-color)] ml-1';
+            badge.textContent = '・メイン';
+            title.appendChild(badge);
+          }
+          card.appendChild(title);
+
+          var meta = document.createElement('p');
+          meta.className = 'mp-my-pet-meta';
+          meta.textContent =
+            '体重 ' +
+            (pet.weightKg != null ? pet.weightKg + ' kg' : '—') +
+            ' · 性別 ' +
+            (GENDER_LABEL[pet.gender] || pet.gender || '—') +
+            ' · ' +
+            (sp === '猫' ? '種類' : '犬種') +
+            ' ' +
+            (pet.breed || '—') +
+            ' · 年齢 ' +
+            ageLine(pet);
+          card.appendChild(meta);
+
+          var concerns = pet.concerns && pet.concerns.length ? pet.concerns.join('、') : '（未選択）';
+          var cEl = document.createElement('p');
+          cEl.className = 'text-sm text-charcoal/80 m-0';
+          cEl.innerHTML = '<span class="text-charcoal/50 text-xs font-bold">お悩み</span> ' + concerns;
+          card.appendChild(cEl);
+
+          if (pet.species === 'cat') {
+            var catNote = document.createElement('p');
+            catNote.className = 'text-xs text-amber-900/85 mt-2 mb-0 leading-relaxed';
+            catNote.textContent =
+              '猫さん：タウリン補給と十分な水分にご注意ください（手作り食は獣医師にご相談を）。';
+            card.appendChild(catNote);
+          }
+
+          var batchRow = document.createElement('div');
+          batchRow.className = 'mp-my-batch-row';
+          var bl = document.createElement('label');
+          bl.setAttribute('for', 'mp_batch_' + pet.id);
+          bl.textContent = 'レシピの作り置き食数（目安）';
+          var sel = document.createElement('select');
+          sel.className = 'mp-my-batch-select';
+          sel.id = 'mp_batch_' + pet.id;
+          [1, 3, 5, 7].forEach(function (n) {
+            var o = document.createElement('option');
+            o.value = String(n);
+            o.textContent = n === 7 ? '7食（1週間）' : n + '食分';
+            sel.appendChild(o);
+          });
+          sel.value = String(MPP && MPP.normalizeMealBatch ? MPP.normalizeMealBatch(pet.mealBatch) : 1);
+          sel.addEventListener('change', function () {
+            var v = parseInt(sel.value, 10);
+            if (MPP && MPP.updatePetMealBatchInStorage(pet.id, v)) {
+              if (window.MPUserState && MPUserState.refresh) MPUserState.refresh();
+            }
+          });
+          batchRow.appendChild(bl);
+          batchRow.appendChild(sel);
+          card.appendChild(batchRow);
+
+          mount.appendChild(card);
+        });
+      }
+
+      if (window.MPFavoriteRecipes && typeof MPFavoriteRecipes.renderMypageList === 'function') {
+        MPFavoriteRecipes.renderMypageList();
+      }
+
+      var clearBtn = document.getElementById('mp_my_clear');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          if (!confirm('この端末に保存したカルテを削除しますか？')) return;
+          if (storage.clear()) {
+            if (window.MPUserState && MPUserState.refresh) MPUserState.refresh();
+            location.href = 'signup.html';
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

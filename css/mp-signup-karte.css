@@ -1,0 +1,555 @@
+/**
+ * 会員登録（愛犬カルテ）— テラコッタ基調・モバイルファースト
+ */
+.mp-karte {
+  --mp-karte-orange: #e67e51;
+  --mp-karte-orange-dark: #c45a32;
+  --mp-karte-soft: rgba(230, 126, 81, 0.14);
+  --mp-karte-radius: 1rem;
+  --mp-karte-radius-sm: 0.75rem;
+  --mp-karte-touch: 3rem;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.5rem;
+}
+
+@media (min-width: 480px) {
+  .mp-karte {
+    padding: 1.25rem 1.25rem 3rem;
+    max-width: 28rem;
+  }
+}
+
+.mp-karte__catch {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #2c1810;
+  text-align: center;
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 480px) {
+  .mp-karte__catch {
+    font-size: 1.25rem;
+  }
+}
+
+.mp-karte__sub {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: rgba(51, 51, 51, 0.62);
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+}
+
+/* ステップ */
+.mp-karte-steps {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.mp-karte-step {
+  flex: 1;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 0.5rem 0.25rem;
+  border-radius: var(--mp-karte-radius-sm);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(44, 24, 16, 0.1);
+  color: rgba(51, 51, 51, 0.5);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+@media (min-width: 400px) {
+  .mp-karte-step {
+    font-size: 0.7rem;
+    padding: 0.55rem 0.35rem;
+  }
+}
+
+.mp-karte-step.is-done {
+  background: var(--mp-karte-soft);
+  border-color: color-mix(in srgb, var(--mp-karte-orange) 35%, transparent);
+  color: color-mix(in srgb, var(--mp-karte-orange) 70%, #333);
+}
+
+.mp-karte-step.is-current {
+  background: var(--mp-karte-orange);
+  border-color: var(--mp-karte-orange);
+  color: #fff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--mp-karte-orange) 38%, transparent);
+}
+
+.mp-karte-step__num {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-bottom: 0.15rem;
+}
+
+/* マイクロコピー */
+.mp-karte-micro {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mp-karte-orange);
+  background: linear-gradient(135deg, var(--mp-karte-soft), rgba(255, 255, 255, 0.5));
+  border-radius: var(--mp-karte-radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--mp-karte-orange) 28%, transparent);
+  line-height: 1.45;
+  transition: opacity 0.2s;
+}
+
+.mp-karte-micro.is-quiet {
+  color: rgba(51, 51, 51, 0.45);
+  font-weight: 500;
+  border-style: solid;
+  border-color: rgba(44, 24, 16, 0.08);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* パネル */
+.mp-karte-panel {
+  background: #ffffff;
+  border-radius: var(--mp-karte-radius);
+  padding: 1.15rem 1rem 1.25rem;
+  box-shadow: 0 8px 32px rgba(44, 24, 16, 0.06);
+  border: 1px solid rgba(44, 24, 16, 0.08);
+}
+
+@media (min-width: 480px) {
+  .mp-karte-panel {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+}
+
+.mp-karte-panel[hidden] {
+  display: none !important;
+}
+
+.mp-karte-legend {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #2c1810;
+  margin: 0 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--mp-karte-soft);
+}
+
+.mp-karte-field {
+  margin-bottom: 1rem;
+}
+
+.mp-karte-field:last-of-type {
+  margin-bottom: 0;
+}
+
+.mp-karte-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(51, 51, 51, 0.78);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.mp-karte-label .req {
+  color: var(--mp-karte-orange);
+  font-size: 0.65rem;
+  margin-left: 0.15rem;
+}
+
+.mp-karte-input,
+.mp-karte-select {
+  width: 100%;
+  min-height: var(--mp-karte-touch);
+  padding: 0 1rem;
+  font-size: 1rem;
+  border-radius: var(--mp-karte-radius-sm);
+  border: 1.5px solid rgba(44, 24, 16, 0.14);
+  background: #fdfcfa;
+  color: #333;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mp-karte-input:focus,
+.mp-karte-select:focus {
+  outline: none;
+  border-color: var(--mp-karte-orange);
+  box-shadow: 0 0 0 3px var(--mp-karte-soft);
+  background: #fff;
+}
+
+.mp-karte-hint {
+  font-size: 0.6875rem;
+  color: rgba(51, 51, 51, 0.5);
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+.mp-karte-error {
+  font-size: 0.75rem;
+  color: #b91c1c;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* 性別・トグル */
+.mp-karte-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 360px) {
+  .mp-karte-seg {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* オス／メス2択：横並びを優先 */
+.mp-karte-seg--two {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 359px) {
+  .mp-karte-seg--two {
+    flex-direction: column;
+  }
+}
+
+.mp-karte-seg label {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--mp-karte-touch);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--mp-karte-radius-sm);
+  border: 2px solid rgba(44, 24, 16, 0.12);
+  background: #fdfcfa;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.mp-karte-seg input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mp-karte-seg span {
+  flex: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mp-karte-seg input:focus-visible + span {
+  outline: 2px solid var(--mp-karte-orange);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+.mp-karte-seg label:has(input:checked) {
+  border-color: var(--mp-karte-orange);
+  background: var(--mp-karte-soft);
+  color: color-mix(in srgb, var(--mp-karte-orange) 55%, #1a1a1a);
+}
+
+/* 年齢モードタブ */
+.mp-karte-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.mp-karte-tab {
+  flex: 1;
+  min-height: 2.75rem;
+  border-radius: var(--mp-karte-radius-sm);
+  border: 2px solid rgba(44, 24, 16, 0.12);
+  background: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: rgba(51, 51, 51, 0.55);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.mp-karte-tab.is-active {
+  border-color: var(--mp-karte-orange);
+  background: var(--mp-karte-soft);
+  color: var(--mp-karte-orange-dark);
+}
+
+/* お悩みチップ */
+.mp-karte-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mp-karte-chip {
+  position: relative;
+}
+
+.mp-karte-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mp-karte-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 2px solid rgba(44, 24, 16, 0.12);
+  background: #fdfcfa;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.mp-karte-chip input:checked + span {
+  border-color: var(--mp-karte-orange);
+  background: var(--mp-karte-orange);
+  color: #fff;
+}
+
+.mp-karte-chip input:focus-visible + span {
+  outline: 2px solid var(--mp-karte-orange);
+  outline-offset: 2px;
+}
+
+/* ボタン行 */
+.mp-karte-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+@media (min-width: 400px) {
+  .mp-karte-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mp-karte-actions--single {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+}
+
+.mp-karte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--mp-karte-touch);
+  padding: 0 1.35rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.15s, background 0.15s;
+  width: 100%;
+}
+
+@media (min-width: 400px) {
+  .mp-karte-btn {
+    width: auto;
+    min-width: 8.5rem;
+  }
+}
+
+.mp-karte-btn:active {
+  transform: scale(0.98);
+}
+
+.mp-karte-btn--primary {
+  background: linear-gradient(165deg, var(--mp-karte-orange), var(--mp-karte-orange-dark));
+  color: #fff;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--mp-karte-orange) 35%, transparent);
+}
+
+.mp-karte-btn--primary:hover {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--mp-karte-orange) 42%, transparent);
+}
+
+.mp-karte-btn--ghost {
+  background: transparent;
+  color: rgba(51, 51, 51, 0.65);
+  border: 2px solid rgba(44, 24, 16, 0.15);
+}
+
+.mp-karte-btn--ghost:hover {
+  border-color: var(--mp-karte-orange);
+  color: var(--mp-karte-orange-dark);
+}
+
+/* 完了 */
+.mp-karte-done {
+  text-align: center;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.mp-karte-done__icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--mp-karte-soft);
+  color: var(--mp-karte-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.mp-karte-done__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2c1810;
+  line-height: 1.6;
+  margin: 0 0 0.75rem;
+}
+
+.mp-karte-done__note {
+  font-size: 0.8125rem;
+  color: rgba(51, 51, 51, 0.58);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.mp-karte-progress {
+  margin-top: 1rem;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(44, 24, 16, 0.08);
+  overflow: hidden;
+}
+
+.mp-karte-progress__bar {
+  height: 100%;
+  width: 0%;
+  background: var(--mp-karte-orange);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* 保存中オーバーレイ */
+.mp-karte-saving-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(253, 252, 250, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.mp-karte-saving-overlay[hidden] {
+  display: none !important;
+}
+
+.mp-karte-saving-overlay__label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--mp-karte-orange-dark);
+}
+
+.mp-karte-saving-dots {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.mp-karte-saving-dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--mp-karte-orange);
+  animation: mp-karte-dot 0.9s ease-in-out infinite both;
+}
+
+.mp-karte-saving-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.mp-karte-saving-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes mp-karte-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+body.mp-karte-saving {
+  overflow: hidden;
+}
+
+.mp-karte-done__celebrate {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--mp-karte-orange-dark);
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+@media (min-width: 480px) {
+  .mp-karte-done__celebrate {
+    font-size: 1.5rem;
+  }
+}

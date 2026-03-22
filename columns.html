@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>専門家コラム | Mona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <link rel="stylesheet" href="css/mp-breadcrumbs.css">
+  <link rel="stylesheet" href="css/mp-columns.css">
+  <style>
+    :root {
+      --main-color: #e67e51;
+      --header-bg: #1a1a1a;
+      --header-text: #ffffff;
+      --footer-bg: #f2e8df;
+    }
+    .theme-accent-bg {
+      background-color: var(--main-color);
+    }
+    .theme-accent-border {
+      border-color: var(--main-color);
+    }
+    .theme-accent-text {
+      color: var(--main-color);
+    }
+    .theme-accent-link {
+      color: var(--main-color);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .icon-bubble {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      position: relative;
+      margin-right: 4px;
+    }
+    .icon-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      border-bottom: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      border-radius: 0 0 4px 0;
+      transform: rotate(45deg);
+      background-color: transparent;
+    }
+    .site-footer {
+      background: var(--footer-bg);
+      border-top: 1px solid rgba(44, 44, 44, 0.1);
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: #333333;
+    }
+    .site-footer .footer-col-title {
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(51, 51, 51, 0.5);
+      margin-bottom: 0.85rem;
+    }
+    .site-footer .footer-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #333333;
+    }
+    .site-footer .footer-intro {
+      font-weight: 500;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: rgba(51, 51, 51, 0.82);
+    }
+    .site-footer .footer-link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .site-footer .footer-link-list li {
+      margin-bottom: 0.45rem;
+    }
+    .site-footer .footer-link-list a {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .site-footer .footer-link-list a:hover {
+      color: var(--main-color);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .site-footer .footer-sns {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .site-footer .footer-sns a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(44, 44, 44, 0.1);
+      color: #333333;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .site-footer .footer-sns a:hover {
+      background: #ffffff;
+      color: var(--main-color);
+      border-color: rgba(230, 126, 81, 0.45);
+    }
+    .site-footer .footer-sns svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+    .site-footer-copyright {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: rgba(51, 51, 51, 0.62);
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            offwhite: '#FDFCF9',
+            charcoal: '#333333',
+          },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style id="mp-typography-global">
+    html {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+    body {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: #333333;
+      font-weight: 500;
+    }
+    h1, h2, h3 {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 700;
+    }
+    nav {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 700;
+    }
+    header nav .nav-link {
+      font-weight: 700 !important;
+    }
+    input, textarea, select,
+    button,
+    .btn-primary, .btn-pill, .btn-solid, .btn-outline {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+      font-weight: 600 !important;
+    }
+    a.btn-pill, a.btn-solid, a.btn-outline {
+      font-weight: 600 !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      font-weight: 500;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+  </style>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col">
+
+  <!-- ヘッダー（TOP と同一） -->
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth">新規会員登録</a>
+
+        <button
+          type="button"
+          id="btn_nav_open"
+          class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0"
+          aria-label="メニューを開く"
+          aria-controls="drawer_nav"
+          aria-expanded="false"
+        >
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div
+    id="drawer_overlay"
+    class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200"
+    aria-hidden="true"
+  ></div>
+  <aside
+    id="drawer_nav"
+    class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col"
+    aria-hidden="true"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button
+        type="button"
+        id="btn_nav_close"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors"
+        aria-label="メニューを閉じる"
+      >
+        ×
+      </button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 w-full">
+    <div class="mp-col-page">
+      <div id="mp-breadcrumb-mount" data-bc='[{"name":"ホーム","path":"index.html"},{"name":"専門家コラム","path":"columns.html"}]'></div>
+      <script src="js/mp-breadcrumbs.js"></script>
+
+      <header class="mp-col-hero">
+        <h1 class="mp-col-hero__title">専門家コラム</h1>
+        <p class="mp-col-hero__lead">
+          獣医師監修のもと、お悩み別・食材別・ライフステージ別に、手作りごはんと栄養のヒントをお届けします。
+        </p>
+      </header>
+
+      <section class="mp-col-spotlight" aria-label="今、注目のタグ">
+        <p class="mp-col-spotlight__label">今、注目のタグ</p>
+        <div class="mp-col-spotlight__chips" id="mp_col_spotlight_chips"></div>
+      </section>
+
+      <div class="mp-col-layout">
+        <div class="mp-col-main">
+          <div id="mp_col_cards" class="mp-col-cards"></div>
+          <p id="mp_col_empty" class="mp-col-empty" hidden>該当する記事がありません。別のタグをお試しください。</p>
+        </div>
+
+        <aside class="mp-col-side" aria-label="絞り込みと検索">
+          <div class="mp-col-side-card">
+            <p class="mp-col-side-card__title">キーワード検索</p>
+            <label class="sr-only" for="mp_col_search">記事を検索</label>
+            <input type="search" id="mp_col_search" class="mp-col-search" placeholder="タイトル・概要で検索" autocomplete="off" />
+          </div>
+          <div class="mp-col-side-card">
+            <p class="mp-col-side-card__title">お悩み別</p>
+            <ul class="mp-col-tag-cloud" id="mp_col_side_concern"></ul>
+          </div>
+          <div class="mp-col-side-card">
+            <p class="mp-col-side-card__title">食材別</p>
+            <ul class="mp-col-tag-cloud" id="mp_col_side_ingredient"></ul>
+          </div>
+          <div class="mp-col-side-card">
+            <p class="mp-col-side-card__title">ライフステージ</p>
+            <ul class="mp-col-tag-cloud" id="mp_col_side_life"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer mt-auto" role="contentinfo">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10 py-12 md:py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 xl:gap-20">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="index.html" class="inline-block mb-4 rounded-md ring-1 ring-charcoal/10">
+            <img src="logo.png" alt="Mona Palu" class="h-11 w-auto object-contain" width="120" height="44" />
+          </a>
+          <p class="footer-brand mb-2">Mona Palu</p>
+          <p class="footer-intro mb-5 max-w-md">
+            手作りごはんと栄養補完で、あの子の毎日を支える情報とツールをお届けします。家計・健康のシミュレーションからレシピ、コミュニティまで。
+          </p>
+          <p class="footer-col-title !mb-2">公式SNS</p>
+          <div class="footer-sns">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（外部サイト）">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.2a4.8 4.8 0 1 0 .001 9.601A4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zm6.1-8.45a1.12 1.12 0 1 1-2.24 0 1.12 1.12 0 0 1 2.24 0zM12 2C9.55 2 9.25 2.01 8.29 2.05 6.37 2.12 5.12 3.37 5.05 5.29 5.01 6.25 5 6.55 5 9s.01 2.75.05 3.71c.07 1.92 1.32 3.17 3.24 3.24.96.04 1.26.05 3.71.05s2.75-.01 3.71-.05c1.92-.07 3.17-1.32 3.24-3.24.04-.96.05-1.26.05-3.71s-.01-2.75-.05-3.71c-.07-1.92-1.32-3.17-3.24-3.24C14.75 2.01 14.45 2 12 2zm0 15.45c-2.24 0-2.5-.01-3.38-.05-.97-.04-1.5-.21-1.85-.35-.46-.18-.79-.4-1.14-.75-.35-.35-.57-.68-.75-1.14-.14-.35-.31-.88-.35-1.85-.04-.88-.05-1.14-.05-3.38s.01-2.5.05-3.38c.04-.97.21-1.5.35-1.85.18-.46.4-.79.75-1.14.35-.35.68-.57 1.14-.75.35-.14.88-.31 1.85-.35.88-.04 1.14-.05 3.38-.05s2.5.01 3.38.05c.97.04 1.5.21 1.85.35.46.18.79.4 1.14.75.35.35.57.68.75 1.14.14.35.31.88.35 1.85.04.88.05 1.14.05 3.38s-.01 2.5-.05 3.38c-.04.97-.21 1.5-.35 1.85-.18.46-.4.79-.75 1.14-.35.35-.68.57-1.14.75-.35.14-.88.31-1.85.35-.88.04-1.14.05-3.38.05z"/></svg>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter・外部サイト）">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">メインメニュー</p>
+          <ul class="footer-link-list">
+            <li><a href="index.html#pet-life-simulator">健康・家計シミュレーター</a></li>
+            <li><a href="recipes.html">あの子のレシピ</a></li>
+            <li><a href="supplements.html">必須サプリ</a></li>
+            <li><a href="community.html">みんなの広場</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">サポート</p>
+          <ul class="footer-link-list">
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+            <li><a href="terms.html">利用規約</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">運営</p>
+          <ul class="footer-link-list">
+            <li><a href="company.html">運営会社・運営者情報</a></li>
+            <li><a href="seo-grade1.html">SEO Grade 1 に向けた取り組み</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-charcoal/10 mt-10 pt-6 text-center site-footer-copyright">
+        © 2026 Mona Palu. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-global-nav.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script src="js/mp-columns-data.js"></script>
+  <script src="js/mp-columns-page.js"></script>
+</body>
+</html>
+

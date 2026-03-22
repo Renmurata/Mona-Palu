@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mona Paluは犬猫の手作りごはん・おやつレシピと、獣医師監修の食材チェックで、愛犬愛猫の健康をサポートします。">
+  <link rel="canonical" href="https://www.monapal.jp/">
+  <title>犬猫の手作りご飯・おやつのレシピならMona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    :root {
+      --main-color: #e67e51;
+      --terracotta: #c45c3e;
+      --terracotta-soft: rgba(230, 126, 81, 0.12);
+      --header-bg: #1a1a1a;
+      --header-text: #ffffff;
+      --footer-bg: #f2e8df;
+      --hero-bg: #fef6ee;
+      --pet-inactive-bg: #ede4db;
+      --pet-inactive-text: #4a423a;
+      --pet-inactive-border: rgba(120, 100, 90, 0.22);
+    }
+    .theme-accent-bg {
+      background-color: var(--main-color);
+    }
+    .theme-accent-border {
+      border-color: var(--main-color);
+    }
+    .theme-accent-text {
+      color: var(--main-color);
+    }
+    .theme-accent-link {
+      color: var(--main-color);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    /* ダークヘッダー（ベージュ・ヒーローと識別しやすいチャコール） */
+    .site-header {
+      background: var(--header-bg);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+    }
+    .site-header .nav-link {
+      color: var(--header-text) !important;
+    }
+    .site-header .nav-link:hover,
+    .site-header .nav-link:focus-visible {
+      color: var(--header-text) !important;
+      opacity: 0.88;
+    }
+    .site-header .nav-link::after {
+      background: #ffffff;
+      opacity: 0.95;
+    }
+    .site-header a.btn-pill.btn-header-outline {
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      color: #ffffff !important;
+      background: transparent !important;
+    }
+    .site-header a.btn-pill.btn-header-outline:hover {
+      background: rgba(255, 255, 255, 0.14) !important;
+    }
+    .site-header .btn-hamburger {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .site-header .btn-hamburger:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .site-header .btn-hamburger .hamburger-line {
+      background-color: #ffffff;
+    }
+    /* ヘッダー：スリムバー（約70px）＋ロゴ＋キャッチ */
+    .site-header .header-bar-row {
+      min-height: 70px;
+      padding-top: 0.25rem;
+      padding-bottom: 0.25rem;
+      box-sizing: border-box;
+    }
+    .site-header .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+    .site-header .header-tagline {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 0.85rem;
+      line-height: 1.35;
+      color: #ffffff;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      margin: 0;
+      max-width: min(16rem, 32vw);
+    }
+    .site-header .header-nav-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: none;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 0.5rem 0.75rem;
+      font-size: clamp(0.9rem, 0.86rem + 0.35vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-left: clamp(1.25rem, 3vw, 2.5rem);
+      margin-right: clamp(1rem, 2.5vw, 1.75rem);
+    }
+    @media (min-width: 1280px) {
+      .site-header .header-nav-main {
+        display: flex;
+      }
+    }
+    .site-header .header-nav-main .nav-link {
+      flex: 0 0 auto;
+      text-align: center;
+      padding: 0.45rem 0.55rem;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .site-header .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    @media (min-width: 1280px) {
+      .site-header .header-actions {
+        margin-left: 0;
+      }
+    }
+    .site-header .btn-header-auth {
+      box-sizing: border-box;
+      min-width: 7.25rem;
+      min-height: 2.5rem;
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8125rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      justify-content: center;
+      text-align: center;
+    }
+    @media (max-width: 479px) {
+      .site-header .header-tagline {
+        display: none;
+      }
+    }
+    .site-header .header-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 0;
+      max-height: 100%;
+    }
+    .site-header .header-logo-img {
+      width: auto;
+      height: auto;
+      max-height: 50px;
+      object-fit: contain;
+      display: block;
+    }
+    @media (min-width: 1280px) {
+      .site-header .header-logo-img {
+        max-height: 54px;
+      }
+    }
+    /* フッター（サイトマップ・濃いベージュ） */
+    .site-footer {
+      background: var(--footer-bg);
+      border-top: 1px solid rgba(44, 44, 44, 0.1);
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: #333333;
+    }
+    .site-footer .footer-col-title {
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(51, 51, 51, 0.5);
+      margin-bottom: 0.85rem;
+    }
+    .site-footer .footer-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #333333;
+    }
+    .site-footer .footer-intro {
+      font-weight: 500;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: rgba(51, 51, 51, 0.82);
+    }
+    .site-footer .footer-link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .site-footer .footer-link-list li {
+      margin-bottom: 0.45rem;
+    }
+    .site-footer .footer-link-list a {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: #333333;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .site-footer .footer-link-list a:hover {
+      color: var(--main-color);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+    .site-footer .footer-sns {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .site-footer .footer-sns a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(44, 44, 44, 0.1);
+      color: #333333;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .site-footer .footer-sns a:hover {
+      background: #ffffff;
+      color: var(--main-color);
+      border-color: color-mix(in srgb, var(--main-color) 40%, transparent);
+    }
+    .site-footer .footer-sns svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+    .site-footer-copyright {
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: rgba(51, 51, 51, 0.62);
+    }
+    .nav-serif {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+    }
+    .nav-link {
+      position: relative;
+      padding-bottom: 0.25rem;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--main-color);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+      opacity: 0.9;
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+    .btn-pill {
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      letter-spacing: 0.06em;
+      padding: 0.5rem 0.75rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      border: 1px solid color-mix(in srgb, var(--main-color) 55%, rgba(51, 51, 51, 0.12));
+      color: color-mix(in srgb, var(--main-color) 75%, #333);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    @supports not (color: color-mix(in srgb, #000 10%, #fff)) {
+      .btn-outline {
+        border: 1px solid rgba(51, 51, 51, 0.18);
+        color: #333333;
+      }
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .btn-solid {
+      background: var(--main-color);
+      color: white;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+    }
+    .btn-solid:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.10);
+      opacity: 0.95;
+    }
+    .btn-solid:active {
+      transform: translateY(0px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+    }
+    .drawer-open {
+      transform: translateX(0%);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+    .checker-card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(230, 126, 81, 0.1);
+      border: 1px solid rgba(51, 51, 51, 0.08);
+    }
+    .checker-card textarea {
+      border-width: 1px !important;
+      border-color: rgba(51, 51, 51, 0.22) !important;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+      font-weight: 500 !important;
+      font-size: 0.9375rem !important;
+    }
+    .checker-card textarea:focus,
+    .checker-card textarea:focus-visible {
+      outline: none !important;
+      border-color: var(--main-color) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color) 34%, transparent) !important;
+      --tw-ring-width: 0px;
+    }
+    .checker-card label.sim-intake-label {
+      margin-top: 0 !important;
+    }
+    /* 品質チェック結果：OK / NG の背景を一目で判別 */
+    .ingredient-result {
+      border-radius: 1rem;
+      border-width: 1px;
+      border-style: solid;
+      padding: 0.85rem 1rem;
+    }
+    .ingredient-result--ng {
+      background-color: rgba(254, 226, 226, 0.92);
+      border-color: rgba(185, 28, 28, 0.28);
+    }
+    .ingredient-result--ok {
+      background-color: rgba(209, 250, 229, 0.92);
+      border-color: rgba(5, 122, 85, 0.32);
+    }
+    .ingredient-result--unknown {
+      background-color: rgba(248, 250, 252, 0.95);
+      border-color: rgba(71, 85, 105, 0.18);
+    }
+    /* E-E-A-T: 専門家監修・FAQ */
+    .expert-section {
+      background: #ffffff;
+      border: 1px solid rgba(44, 44, 44, 0.08);
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+    }
+    .expert-section__label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+    .expert-card {
+      border: 1px solid rgba(44, 44, 44, 0.08);
+      border-radius: 1rem;
+      background: #fff;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .expert-card:hover {
+      border-color: color-mix(in srgb, var(--main-color) 35%, transparent);
+      box-shadow: 0 8px 28px var(--terracotta-soft);
+    }
+    .expert-card__photo {
+      aspect-ratio: 4/3;
+      background: linear-gradient(145deg, var(--terracotta-soft), #f8fafc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terracotta);
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: "Noto Serif JP", serif;
+    }
+    .expert-card__role {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--main-color);
+      font-weight: 700;
+    }
+    .faq-item {
+      border: 1px solid rgba(44, 44, 44, 0.1);
+      border-radius: 0.875rem;
+      background: #fff;
+      overflow: hidden;
+    }
+    .faq-item button {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.15rem;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: #1f2937;
+      transition: background 0.15s ease;
+    }
+    .faq-item button:hover {
+      background: rgba(230, 126, 81, 0.06);
+    }
+    .faq-item button[aria-expanded="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 126, 81, 0.45);
+      color: var(--main-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    .faq-panel {
+      padding: 0 1.15rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: rgba(51, 51, 51, 0.85);
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+    .news-list time {
+      font-size: 0.75rem;
+      color: var(--main-color);
+      font-weight: 600;
+    }
+    .recipe-cta-bar {
+      border: 1px dashed color-mix(in srgb, var(--main-color) 45%, transparent);
+      border-radius: 1rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), var(--terracotta-soft));
+    }
+    .btn-primary {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 600;
+      background-color: var(--main-color);
+      transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, opacity 150ms ease;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+    }
+    .btn-primary:hover {
+      transform: translateY(1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      opacity: 1;
+      background-color: color-mix(in srgb, var(--main-color) 86%, #1a1a1a);
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    /* シミュレーター診断CTA（サイト最優先の導線） */
+    #btn_pet_life_sim.btn-sim-cta-primary {
+      background-color: #f06626 !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      font-size: 1.0625rem !important;
+      line-height: 1.35 !important;
+      min-height: 3.5rem !important;
+      padding: 0.95rem 2.5rem !important;
+      border: none !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 14px 36px rgba(240, 102, 38, 0.42), 0 4px 12px rgba(240, 102, 38, 0.2) !important;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
+    }
+    #btn_pet_life_sim.btn-sim-cta-primary:hover {
+      background-color: #e05518 !important;
+      box-shadow: 0 18px 40px rgba(240, 102, 38, 0.5), 0 6px 14px rgba(240, 102, 38, 0.25) !important;
+      transform: translateY(-1px);
+    }
+    #btn_pet_life_sim.btn-sim-cta-primary:active {
+      transform: translateY(1px);
+      box-shadow: 0 8px 20px rgba(240, 102, 38, 0.35) !important;
+    }
+    #btn_pet_life_sim.btn-sim-cta-primary:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+    /* セクションのレイヤー感（インセットの陰影） */
+    section.hero,
+    section[aria-label="お買い物安心チェッカー（品質チェック）"],
+    section[aria-label="掲示板"],
+    section[aria-label="生涯コスト・栄養シミュレーター"] {
+      box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.02);
+    }
+    .hero {
+      background: linear-gradient(180deg, #fef6ee 0%, #f8e1ce 100%);
+    }
+    /* 犬・猫切り替え：選択肢のコントラスト（body クラスは JS で付与） */
+    #btn_dog,
+    #btn_cat,
+    #btn_dog_drawer,
+    #btn_cat_drawer {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 150ms ease;
+    }
+    body.pet-mode-dog #btn_dog,
+    body.pet-mode-dog #btn_dog_drawer {
+      background-color: var(--main-color) !important;
+      color: #fff !important;
+      border-color: color-mix(in srgb, var(--main-color) 55%, #2c1810) !important;
+    }
+    body.pet-mode-dog #btn_cat,
+    body.pet-mode-dog #btn_cat_drawer {
+      background-color: var(--pet-inactive-bg) !important;
+      color: var(--pet-inactive-text) !important;
+      border-color: var(--pet-inactive-border) !important;
+    }
+    body.pet-mode-cat #btn_cat,
+    body.pet-mode-cat #btn_cat_drawer {
+      background-color: var(--main-color) !important;
+      color: #fff !important;
+      border-color: color-mix(in srgb, var(--main-color) 50%, #1a2a3a) !important;
+    }
+    body.pet-mode-cat #btn_dog,
+    body.pet-mode-cat #btn_dog_drawer {
+      background-color: var(--pet-inactive-bg) !important;
+      color: var(--pet-inactive-text) !important;
+      border-color: var(--pet-inactive-border) !important;
+    }
+    @supports not (color: color-mix(in srgb, #000 10%, #fff)) {
+      body.pet-mode-dog #btn_dog,
+      body.pet-mode-dog #btn_dog_drawer {
+        border-color: #c65a35 !important;
+      }
+      body.pet-mode-cat #btn_cat,
+      body.pet-mode-cat #btn_cat_drawer {
+        border-color: #6b9fd4 !important;
+      }
+    }
+    .hero-title {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      text-align: center;
+      font-size: clamp(1.45rem, 5.2vw, 2.7rem);
+      letter-spacing: 0.08em;
+      line-height: 1.68;
+      text-wrap: balance;
+      margin: 0;
+      font-weight: inherit;
+    }
+    .hero-line {
+      display: block;
+      white-space: normal;
+    }
+    .small-break {
+      display: none;
+    }
+    .hero-logo {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      opacity: 0.6;
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (max-width: 900px) {
+      .small-break {
+        display: block;
+      }
+    }
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+        line-height: 1.62;
+      }
+      .hero-line {
+        white-space: nowrap;
+      }
+    }
+    @media (min-width: 1100px) {
+      .hero-title {
+        font-size: clamp(1.85rem, 2.5vw + 0.4rem, 3.15rem);
+        line-height: 1.58;
+      }
+    }
+    @media (max-width: 767px) {
+      .hero-title {
+        font-size: clamp(1.38rem, 5.2vw, 1.72rem);
+        letter-spacing: 0.05em;
+        line-height: 1.72;
+      }
+      .hero-logo {
+        width: 44px;
+        height: 44px;
+        top: 0.6rem;
+        right: 0.6rem;
+      }
+    }
+    /* 生涯コスト・栄養シミュレーター（フェーズ1） */
+    .sim-form-card {
+      background: #fffefb;
+      border-radius: 12px;
+      border: 1px solid rgba(230, 126, 81, 0.18);
+      box-shadow: 0 12px 32px rgba(230, 126, 81, 0.08);
+    }
+    .sim-report {
+      background: linear-gradient(165deg, #fffdfb 0%, #fef6ee 45%, #fdf3eb 100%);
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--main-color) 28%, rgba(51, 51, 51, 0.08));
+      box-shadow: 0 14px 36px rgba(230, 126, 81, 0.12);
+    }
+    .sim-report__head {
+      border-bottom: 1px solid rgba(230, 126, 81, 0.2);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+    .sim-report__badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--main-color) 70%, #333);
+      border: 1px solid color-mix(in srgb, var(--main-color) 45%, transparent);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+    .sim-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px dashed rgba(51, 51, 51, 0.1);
+      font-size: 0.875rem;
+    }
+    .sim-stat:last-of-type {
+      border-bottom: none;
+    }
+    .sim-stat__value {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 600;
+      color: var(--main-color);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .sim-concern-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 480px) {
+      .sim-concern-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .sim-concern-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      color: rgba(51, 51, 51, 0.85);
+    }
+    .sim-concern-item input {
+      margin-top: 0.2rem;
+      accent-color: var(--main-color);
+    }
+    /* 見出し・項目ラベル統一：左5pxテラコッタ + Noto Serif 700（1.25〜1.4rem） */
+    .sim-intake-label,
+    main h3 {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+      font-weight: 700 !important;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.4rem) !important;
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: rgba(51, 51, 51, 0.92) !important;
+      border-left: 5px solid var(--main-color);
+      padding-left: 0.85rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    main section > h2.sim-intake-label:first-child,
+    #pet-life-simulator > h2.sim-intake-label:first-of-type {
+      margin-top: 0;
+    }
+    /* 旧：フォーム先頭が1グリッドだった。多頭対応後はペット枠内の先頭ラベルに適用 */
+    #pet_life_sim_form #pet_life_sim_pet_blocks .pet-sim-pet-block .grid > .sim-field-panel:first-child .sim-intake-label {
+      margin-top: 0;
+    }
+    #pet_life_sim_form legend.sim-intake-label {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      float: none;
+      width: 100%;
+      max-width: 100%;
+    }
+    .sim-report__head h3.sim-intake-label {
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+    }
+    .sim-report .rounded-xl .sim-intake-label:first-of-type {
+      margin-top: 0 !important;
+    }
+    .sim-report .text-center .sim-intake-label {
+      text-align: left;
+      max-width: 100%;
+    }
+    main section[aria-label="レシピ検索"] > h2:first-child,
+    main section[aria-label="お買い物安心チェッカー（品質チェック）"] > h2:first-child,
+    main section[aria-label="掲示板"] > h2:first-child {
+      margin-top: 0;
+    }
+    /* シミュレーター内フィールドラベル：見出しより一回り小さく、読みやすい太さ */
+    #pet_life_sim_form label.sim-intake-label,
+    #pet_life_sim_form legend.sim-intake-label {
+      font-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem) !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.03em !important;
+      border-left-width: 4px !important;
+      padding-left: 0.7rem !important;
+      line-height: 1.4 !important;
+      margin-bottom: 0.75rem !important;
+    }
+    /* セクション間：80px〜100px 相当 */
+    .section-spacing-b {
+      margin-bottom: 5rem;
+    }
+    @media (min-width: 768px) {
+      .section-spacing-b {
+        margin-bottom: 6.25rem;
+      }
+    }
+    /* フェーズ1-A：問診票風・主食カード選択 */
+    .sim-field-panel {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(51, 51, 51, 0.08);
+      padding: 1rem 1.15rem;
+    }
+    #pet_life_sim_form fieldset {
+      border: 0;
+      margin: 0;
+      min-width: 0;
+      padding: 0;
+    }
+    #pet_life_sim_form fieldset.sim-field-panel {
+      padding: 1rem 1.15rem;
+    }
+    /*
+     * 多頭プロフィール枠：fieldset/legend はブラウザ既定で枠線と干渉し見出しが枠外に見えるため、
+     * div + h3 でグループ化（role="group" + aria-labelledby）
+     */
+    #pet_life_sim_form .pet-sim-pet-block {
+      border: 1px solid rgba(51, 51, 51, 0.1);
+      border-radius: 14px;
+      background: rgba(252, 251, 248, 0.65);
+      padding: 0.7rem 0.85rem 0.8rem;
+      margin: 0;
+      min-width: 0;
+    }
+    /* main h3 / .sim-intake-label の大きな margin が当たらないよう詳細度で上書き */
+    #pet_life_sim_form h3.pet-sim-pet-block__title.sim-intake-label {
+      margin-top: 0 !important;
+      margin-bottom: 0.4rem !important;
+      padding-left: 0.7rem !important;
+      font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem) !important;
+      line-height: 1.35 !important;
+      border-left-width: 4px !important;
+    }
+    /* 枠内の各フィールド：縦幅を圧縮 */
+    #pet_life_sim_form .pet-sim-pet-block .sim-field-panel {
+      padding: 0.4rem 0.65rem 0.5rem;
+      border-radius: 10px;
+    }
+    /* 年齢・体重（2列行）：上パディングを極小に（ラベル上の空き対策） */
+    #pet_life_sim_form .pet-sim-pet-block .sim-field-panel.pet-sim-panel-inline {
+      padding-top: 0.15rem !important;
+      padding-bottom: 0.45rem !important;
+    }
+    #pet_life_sim_form .pet-sim-pet-block .sim-field-panel.pet-sim-panel-inline label.sim-intake-label {
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    #pet_life_sim_form .pet-sim-pet-block .pet-sim-profile-grid {
+      align-items: start;
+    }
+    #pet_life_sim_form .pet-sim-pet-block .sim-field-panel label.sim-intake-label {
+      margin-bottom: 0.3rem !important;
+      font-size: clamp(0.92rem, 0.88rem + 0.15vw, 1.02rem) !important;
+      line-height: 1.3 !important;
+    }
+    #pet_life_sim_form .pet-sim-pet-block .pet-sim-compact-input {
+      min-height: 40px !important;
+      padding-top: 0.4rem !important;
+      padding-bottom: 0.4rem !important;
+    }
+    #pet_life_sim_form .pet-sim-pet-block .pet-sim-field-hint {
+      margin-top: 0.25rem !important;
+      margin-bottom: 0 !important;
+      line-height: 1.45 !important;
+    }
+    @media (min-width: 1024px) {
+      #pet_life_sim_form fieldset.sim-field-panel {
+        padding: 1.15rem 1.35rem;
+      }
+      #pet_life_sim_form .pet-sim-pet-block {
+        padding: 0.8rem 1rem 0.9rem;
+      }
+      #pet_life_sim_form .pet-sim-pet-block .sim-field-panel {
+        padding: 0.45rem 0.75rem 0.55rem;
+      }
+      #pet_life_sim_form .pet-sim-pet-block .sim-field-panel.pet-sim-panel-inline {
+        padding-top: 0.2rem !important;
+        padding-bottom: 0.5rem !important;
+      }
+    }
+    #pet_life_sim_form {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    @media (min-width: 1024px) {
+      #pet_life_sim_form {
+        gap: 2.75rem;
+      }
+    }
+    #pet_life_sim_form input[type="text"],
+    #pet_life_sim_form input[type="number"],
+    #pet_life_sim_form select {
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-color: rgba(51, 51, 51, 0.22) !important;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+      font-weight: 500 !important;
+    }
+    #pet_life_sim_form input[type="text"]:focus,
+    #pet_life_sim_form input[type="text"]:focus-visible,
+    #pet_life_sim_form input[type="number"]:focus,
+    #pet_life_sim_form input[type="number"]:focus-visible,
+    #pet_life_sim_form select:focus,
+    #pet_life_sim_form select:focus-visible {
+      outline: none !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color) 34%, transparent) !important;
+      border-color: var(--main-color) !important;
+      --tw-ring-width: 0px;
+      --tw-ring-offset-width: 0px;
+    }
+    .sim-food-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 520px) {
+      .sim-food-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 720px) {
+      .sim-food-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1100px) {
+      .sim-food-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+      .sim-food-grid .sim-food-card:last-child {
+        grid-column: auto;
+      }
+    }
+    .sim-food-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.35rem;
+      padding: 0.95rem 0.75rem;
+      border-radius: 10px;
+      border: 2px solid rgba(51, 51, 51, 0.11);
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      text-align: center;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      line-height: 1.4;
+      color: rgba(51, 51, 51, 0.9);
+    }
+    .sim-food-card > span span {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 600;
+    }
+    .sim-food-card:hover {
+      border-color: rgba(230, 126, 81, 0.35);
+    }
+    .sim-food-card input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      pointer-events: none;
+    }
+    .sim-food-card:has(input:checked) {
+      border-color: var(--main-color);
+      background: color-mix(in srgb, var(--main-color) 11%, #fff);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--main-color) 40%, transparent);
+    }
+    .sim-concern-grid--cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+    }
+    @media (min-width: 480px) {
+      .sim-concern-grid--cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 900px) {
+      .sim-concern-grid--cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.7rem;
+      }
+    }
+    .sim-concern-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-height: 3rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 2px solid rgba(51, 51, 51, 0.1);
+      background: #fff;
+      cursor: pointer;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: rgba(51, 51, 51, 0.9);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .sim-concern-card:hover {
+      border-color: rgba(230, 126, 81, 0.28);
+    }
+    .sim-concern-card:has(input:checked) {
+      border-color: var(--main-color);
+      background: color-mix(in srgb, var(--main-color) 9%, #fff);
+    }
+    .sim-concern-card > span {
+      font-weight: 600;
+    }
+    .sim-concern-card input {
+      margin-top: 0.2rem;
+      width: 1.125rem;
+      height: 1.125rem;
+      flex-shrink: 0;
+      accent-color: var(--main-color);
+    }
+    .sim-hero-num {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 4.5vw, 2rem);
+      color: var(--main-color);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+    .sim-bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(51, 51, 51, 0.07);
+      overflow: hidden;
+    }
+    .sim-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    .sim-bar-fill--current {
+      background: linear-gradient(90deg, #b8b8b8, #6e6e6e);
+    }
+    .sim-bar-fill--homemade {
+      background: linear-gradient(90deg, #f0a080, var(--main-color));
+    }
+    .sim-ingredient-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--main-color) 14%, #fff);
+      border: 1px solid color-mix(in srgb, var(--main-color) 35%, transparent);
+      color: rgba(51, 51, 51, 0.9);
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            offwhite: '#FDFCF9',
+            charcoal: '#333333',
+          },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style id="mp-typography-global">
+    html {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+    body {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      color: #333333;
+      font-weight: 500;
+    }
+    h1, h2, h3 {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 700;
+    }
+    nav {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      font-weight: 700;
+    }
+    header nav .nav-link {
+      font-weight: 700 !important;
+    }
+    input, textarea, select,
+    button,
+    .btn-primary, .btn-pill, .btn-solid, .btn-outline {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important;
+      font-weight: 600 !important;
+    }
+    a.btn-pill, a.btn-solid, a.btn-outline {
+      font-weight: 600 !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      font-weight: 500;
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    }
+  </style>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <script>
+    (function () {
+      var origin = (typeof location !== 'undefined' && location.protocol !== 'file:' && location.hostname)
+        ? location.origin
+        : 'https://www.monapal.jp';
+      var pageUrl = origin + '/';
+      if (typeof location !== 'undefined' && location.protocol !== 'file:') {
+        try {
+          pageUrl = new URL(location.href).href.split('#')[0];
+        } catch (e) { /* keep default */ }
+      }
+      var faqPairs = [
+        {
+          q: '手作りごはんとドッグフードの併用はできますか？',
+          a: '可能です。総カロリーと栄養バランスが崩れないよう、主食の割合を決めたうえで少量から試すのがおすすめです。持病やアレルギーがある場合は、必ずかかりつけの獣医師に相談してください。'
+        },
+        {
+          q: '特定の持病がある場合、食材チェックだけで大丈夫ですか？',
+          a: '当サイトのチェックは一般的な情報提供です。腎臓病・膵炎・心疾患などは個体差が大きいため、診断や治療の代替にはなりません。処方食や薬との関係も含め、獣医師の指示を最優先してください。'
+        },
+        {
+          q: '猫と犬で注意する点は違いますか？',
+          a: 'はい。タウリンやタンパク質の必要量、避けるべき食材の感度などが異なります。レシピや食材は対象ペットに合わせて選び、猫には牛乳や一部植物性タンパクの扱いにも注意が必要です。'
+        },
+        {
+          q: '初めて手作りを始めるとき、最初に何を確認すべきですか？',
+          a: '①かかりつけ医への相談 ②アレルゲンとなる食材の確認 ③加熱・骨・調味料の除去 ④総栄養のバランス（専門書や栄養ガイドライン参照）の順が安全です。'
+        }
+      ];
+      var faqMainEntity = faqPairs.map(function (item) {
+        return {
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a }
+        };
+      });
+      var graph = [
+        {
+          '@type': 'WebSite',
+          '@id': origin + '/#website',
+          url: origin + '/',
+          name: 'Mona Palu',
+          description: '犬猫の手作りごはん・おやつレシピと食材チェック。獣医師監修の情報で愛犬愛猫の健康をサポート。',
+          publisher: { '@id': origin + '/#organization' },
+          inLanguage: 'ja'
+        },
+        {
+          '@type': 'Organization',
+          '@id': origin + '/#organization',
+          name: 'Mona Palu',
+          url: origin + '/',
+          logo: origin + '/logo.png',
+          description: '手作りペットフードのレシピ・栄養情報・コミュニティを提供するメディア。',
+          sameAs: []
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': pageUrl + '#faq',
+          mainEntity: faqMainEntity
+        }
+      ];
+      var el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+      document.head.appendChild(el);
+    })();
+  </script>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth">新規会員登録</a>
+
+        <button
+          type="button"
+          id="btn_nav_open"
+          class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0"
+          aria-label="メニューを開く"
+          aria-controls="drawer_nav"
+          aria-expanded="false"
+        >
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SP ドロワー -->
+  <div
+    id="drawer_overlay"
+    class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200"
+    aria-hidden="true"
+  ></div>
+  <aside
+    id="drawer_nav"
+    class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col"
+    aria-hidden="true"
+  >
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button
+        type="button"
+        id="btn_nav_close"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors"
+        aria-label="メニューを閉じる"
+      >
+        ×
+      </button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10 py-6 md:py-10 flex-1 w-full">
+    <!-- ヒーロー -->
+    <section class="relative hero rounded-3xl px-5 sm:px-8 md:px-12 lg:px-16 py-8 md:py-12 section-spacing-b">
+      <h1 class="hero-title" aria-label="キャッチコピー">
+        <span class="hero-line">私たちが食べるものを、</span>
+        <span class="hero-line">あの子の<br class="small-break" />『いつものごはん』に。</span>
+      </h1>
+      <svg class="absolute left-0 -bottom-1 w-full h-10 md:h-12" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#FDFCF9" d="M0,64L60,58.7C120,53,240,43,360,48C480,53,600,75,720,85.3C840,96,960,96,1080,85.3C1200,75,1320,53,1380,42.7L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+      </svg>
+    </section>
+
+    <!-- メインビジュアル用プレースホルダー -->
+    <div class="w-full h-[480px] sm:h-[560px] bg-gray-200/80 rounded-xl flex items-center justify-center text-charcoal/45 text-base section-spacing-b">
+      <span>写真を入れるエリア</span>
+    </div>
+
+    <!-- 犬用・猫用切り替えボタン（GA4: btn_dog, btn_cat） -->
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-stretch sm:items-center section-spacing-b">
+      <button type="button" id="btn_dog" class="flex-1 sm:flex-none px-8 py-5 text-xl md:text-2xl font-medium rounded-lg border-2 border-charcoal/30 bg-offwhite text-charcoal hover:border-charcoal hover:bg-charcoal/5 transition-colors duration-200">
+        🐶 犬用
+      </button>
+      <button type="button" id="btn_cat" class="flex-1 sm:flex-none px-8 py-5 text-xl md:text-2xl font-medium rounded-lg border-2 border-charcoal/30 bg-offwhite text-charcoal hover:border-charcoal hover:bg-charcoal/5 transition-colors duration-200">
+        🐱 猫用
+      </button>
+    </div>
+
+    <!-- 愛犬・愛猫登録／生涯コスト・栄養シミュレーター（フェーズ1-A） -->
+    <section id="pet-life-simulator" class="section-spacing-b scroll-mt-24" aria-label="生涯コスト・栄養シミュレーター">
+      <h2 class="sim-intake-label">あの子の健康・家計シミュレーター</h2>
+      <p class="text-sm text-charcoal/75 mb-6 leading-relaxed">
+        <strong class="font-medium text-charcoal">家計（節約）</strong>と<strong class="font-medium text-charcoal">健康（悩み）</strong>をひとつの問診票で整理し、手作りごはんへのシミュレーションを表示します（計算式・比率はプレースホルダーです）。
+      </p>
+      <p id="pet_life_sim_karte_note" class="text-xs text-charcoal/70 mb-4 leading-relaxed hidden" role="status">
+        <span class="font-semibold text-[var(--main-color,#e67e51)]">カルテ連携：</span>
+        <span id="pet_life_sim_karte_note_detail"></span>
+      </p>
+
+      <div class="sim-form-card p-5 sm:p-7 md:p-8 lg:px-10 lg:py-9 space-y-6 lg:space-y-7">
+        <form id="pet_life_sim_form" novalidate>
+          <!-- 多頭時は JS で子ごとのプロフィール枠を追加（1匹・未登録時は1枠） -->
+          <div id="pet_life_sim_pet_blocks" class="w-full min-w-0 space-y-4" aria-live="polite"></div>
+
+          <fieldset class="sim-field-panel space-y-3">
+            <legend class="sim-intake-label">現在の主食タイプ</legend>
+            <p class="text-xs text-charcoal/55 mb-3 pl-1">タップして1つ選択してください。</p>
+            <div class="sim-food-grid">
+              <label class="sim-food-card">
+                <input type="radio" name="main_food_type" value="dry" required />
+                <span>ドライフード</span>
+              </label>
+              <label class="sim-food-card">
+                <input type="radio" name="main_food_type" value="wet" />
+                <span>ウェットフード</span>
+              </label>
+              <label class="sim-food-card">
+                <input type="radio" name="main_food_type" value="frozen_d2c" />
+                <span>冷凍D2C<br /><span class="text-[0.7rem] text-charcoal/55">（高級フード）</span></span>
+              </label>
+              <label class="sim-food-card">
+                <input type="radio" name="main_food_type" value="homemade" />
+                <span>手作り</span>
+              </label>
+              <label class="sim-food-card sm:col-span-2 md:col-span-1">
+                <input type="radio" name="main_food_type" value="other" />
+                <span>その他・ミックス</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="sim-field-panel space-y-3">
+            <label for="select_monthly_food_cost" class="block sim-intake-label">現在の月間食費（概算）</label>
+            <select
+              id="select_monthly_food_cost"
+              name="monthly_food_cost"
+              class="w-full min-h-[48px] rounded-xl bg-white px-4 py-3 text-base sm:text-sm text-charcoal"
+            >
+              <option value="">選択してください</option>
+              <option value="band_lt_5k">5,000円未満</option>
+              <option value="band_5k_10k">5,000〜10,000円</option>
+              <option value="band_10k_20k">10,000〜20,000円</option>
+              <option value="band_20k_plus">20,000円以上</option>
+            </select>
+            <p class="text-[0.7rem] text-charcoal/50 leading-relaxed">
+              帯の中央値を計算に使用します（デモ用）。
+            </p>
+            <p class="text-[0.7rem] text-charcoal/50 leading-relaxed mt-1.5">
+              2匹以上のプロフィール枠があるときは、<strong class="font-medium text-charcoal/70">世帯全体の月間フード費</strong>の目安を選んでください。計算時に頭割りします。
+            </p>
+          </div>
+
+          <fieldset class="sim-field-panel space-y-3">
+            <legend class="sim-intake-label">あの子の悩み（複数選択可）</legend>
+            <p class="text-xs text-charcoal/55 mb-3 pl-1">当てはまるものをすべてチェックしてください。</p>
+            <div class="sim-concern-grid--cards">
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="涙やけ" />
+                <span>涙やけ</span>
+              </label>
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="毛並み・皮膚" />
+                <span>毛並み・皮膚</span>
+              </label>
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="肥満" />
+                <span>肥満</span>
+              </label>
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="偏食・食ムラ" />
+                <span>偏食・食ムラ</span>
+              </label>
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="アレルギー" />
+                <span>アレルギー</span>
+              </label>
+              <label class="sim-concern-card">
+                <input type="checkbox" name="concern" value="関節・足腰" />
+                <span>関節・足腰</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pt-1">
+            <p class="text-xs text-charcoal/55 leading-relaxed max-w-xl">
+              ※手作りコストは「体重1kgあたり1日15〜20円（スーパー食材）」の仮定です。実際は給与量・食材価格で変動します。獣医師への相談をおすすめします。
+            </p>
+            <button type="submit" id="btn_pet_life_sim" class="btn-sim-cta-primary inline-flex items-center justify-center shrink-0 w-full sm:w-auto">
+              診断レポートを表示
+            </button>
+          </div>
+        </form>
+
+        <div id="pet_life_sim_result" class="sim-report p-5 sm:p-6 md:p-8 lg:px-10 lg:py-9 hidden" role="region" aria-live="polite" aria-labelledby="pet_sim_report_title">
+          <div class="sim-report__head">
+            <p class="sim-report__badge">Health &amp; budget report · preview</p>
+            <h3 id="pet_sim_report_title" class="sim-intake-label">
+              健康・家計 診断レポート
+            </h3>
+            <p class="text-xs text-charcoal/60 mt-1">入力に基づく参考シミュレーション（プレースホルダー）です。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-5 mb-6 text-sm text-charcoal/80">
+            <div class="rounded-xl bg-white/60 border border-charcoal/8 px-3 py-2.5 sm:col-span-2">
+              <p class="leading-relaxed">
+                <span class="text-charcoal/50 text-xs">年齢 / 体重</span><br />
+                <span id="pet_sim_out_age_weight" class="whitespace-pre-line block mt-0.5">—</span>
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/60 border border-charcoal/8 px-3 py-2.5 sm:col-span-2">
+              <p class="leading-relaxed">
+                <span class="text-charcoal/50 text-xs">主食 / 月間食費帯</span><br />
+                <span id="pet_sim_out_food_spend" class="block mt-0.5">—</span>
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/60 border border-charcoal/8 px-3 py-2.5 sm:col-span-2">
+              <p><span class="text-charcoal/50 text-xs">気になるサイン</span><br /><span id="pet_sim_out_concerns">特になし</span></p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/75 border border-charcoal/8 px-4 py-4 mb-5">
+            <p class="sim-intake-label">手作りごはんの概算コスト</p>
+            <p class="text-xs text-charcoal/60 mb-3 leading-relaxed">
+              仮定：<strong>体重1kgあたり1日15〜20円</strong>（スーパー食材）。下記はそのレンジと、中央値ベースの月額です。
+            </p>
+            <p class="text-sm text-charcoal/85 mb-3" id="pet_sim_homemade_daily_range">—</p>
+            <div class="sim-stat">
+              <span class="text-charcoal/75">手作り 月額（中央値ベース）</span>
+              <span class="sim-stat__value" id="pet_sim_homemade_monthly">—</span>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <p class="sim-intake-label">月間フード費のイメージ（バー）</p>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs text-charcoal/65 mb-1 gap-2">
+                  <span id="pet_sim_caption_current_monthly">現在の月額（代表値）</span>
+                  <span id="pet_sim_label_current_monthly" class="shrink-0 text-right">—</span>
+                </div>
+                <div class="sim-bar-track" aria-hidden="true">
+                  <div class="sim-bar-fill sim-bar-fill--current" id="pet_sim_bar_current" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-charcoal/65 mb-1 gap-2">
+                  <span id="pet_sim_caption_homemade_monthly">手作り 月額（中央値）</span>
+                  <span id="pet_sim_label_homemade_monthly" class="shrink-0 text-right">—</span>
+                </div>
+                <div class="sim-bar-track" aria-hidden="true">
+                  <div class="sim-bar-fill sim-bar-fill--homemade" id="pet_sim_bar_homemade" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mb-5">
+            <div class="rounded-xl border border-charcoal/10 bg-white/80 px-4 py-4 text-center">
+              <p class="sim-intake-label">年間の節約見込み</p>
+              <p class="sim-hero-num" id="pet_sim_big_save_year">—</p>
+            </div>
+            <div class="rounded-xl border-2 theme-accent-border bg-white/90 px-4 py-4 text-center">
+              <p class="sim-intake-label">生涯の節約見込み</p>
+              <p class="sim-hero-num" id="pet_sim_big_save_lifetime">—</p>
+              <p class="text-[0.65rem] text-charcoal/45 mt-2" id="pet_sim_lifetime_meta">—</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white/65 border border-charcoal/8 px-4 py-4 mb-4">
+            <p class="sim-intake-label">悩みに合わせた推奨栄養比率（プレースホルダー）</p>
+            <p class="text-xs text-charcoal/65 leading-relaxed mb-3">※総カロリーに対する大まかな比率イメージです。配合は獣医師・専門書と併せてご検討ください。</p>
+            <ul class="text-sm text-charcoal/85 space-y-1.5 font-medium" id="pet_sim_ratio_list">
+              <li>—</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-white/65 border border-dashed border-charcoal/15 px-4 py-4 mb-3">
+            <p class="sim-intake-label">最初のアクション：スーパーで買うべき3つの食材</p>
+            <p class="text-xs text-charcoal/60 mb-3">悩みの組み合わせから仮の提案を出しています（フェーズ2で精緻化予定）。</p>
+            <div class="flex flex-wrap gap-2" id="pet_sim_ingredients_wrap"></div>
+          </div>
+
+          <p class="text-[0.65rem] text-charcoal/45 leading-relaxed">
+            本レポートは戦略リニューアル フェーズ1-A のプレースホルダーです。グラフ・比率・食材は今後アップデートされます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- レシピ検索窓（GA4: input_search_recipe, btn_search） -->
+    <section id="recipe-search" class="section-spacing-b -mx-5 sm:-mx-8 lg:-mx-10 px-5 sm:px-8 lg:px-10 pt-8 md:pt-10 pb-1 border-t border-[#e0e0e0] bg-[#fafafa] scroll-mt-24" aria-label="レシピ検索">
+      <h2 class="sim-intake-label">レシピを探す</h2>
+      <div class="flex gap-2">
+        <input
+          type="search"
+          id="input_search_recipe"
+          name="q"
+          placeholder="食材やキーワードで検索"
+          class="flex-1 px-4 py-3 rounded-lg border border-charcoal/20 bg-white text-charcoal placeholder-charcoal/40 focus:outline-none focus:ring-2 focus:ring-charcoal/20 focus:border-charcoal/40 transition-colors"
+          autocomplete="off"
+        />
+        <button type="button" id="btn_search" class="px-6 py-3 rounded-lg border border-charcoal/30 bg-offwhite text-charcoal hover:bg-charcoal/5 hover:border-charcoal transition-colors duration-200 whitespace-nowrap">
+          検索
+        </button>
+      </div>
+    </section>
+
+    <!-- お買い物安心チェッカー（品質チェック） -->
+    <section class="section-spacing-b scroll-mt-24" aria-label="お買い物安心チェッカー（品質チェック）">
+      <h2 class="sim-intake-label">お買い物安心チェッカー</h2>
+      <article class="checker-card p-6 md:p-7 space-y-5">
+        <p class="text-sm text-charcoal/80">
+          気になっている食材や成分をカンマ区切りで入力すると、あの子にとっての安心度を一つずつお伝えします。
+          迷った時は、まず危険性の高いものから確認してみてください。
+        </p>
+
+        <div class="space-y-2">
+          <p class="text-xs text-charcoal/70">まずは避けたい代表例</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="玉ねぎ">玉ねぎ</button>
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="長ねぎ">長ねぎ</button>
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="チョコレート">チョコレート</button>
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="ぶどう">ぶどう</button>
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="キシリトール">キシリトール</button>
+            <button type="button" class="px-3 py-1.5 text-xs rounded-full border border-charcoal/20 bg-white text-charcoal hover:bg-charcoal/5 theme-accent-border theme-accent-text ingredient-tag" data-ingredient="アボカド">アボカド</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <label for="ingredients_input" class="block sim-intake-label">調べたい食材や成分</label>
+          <textarea
+            id="ingredients_input"
+            rows="4"
+            class="w-full rounded-2xl bg-white text-charcoal placeholder-charcoal/40 px-4 py-3 transition-colors"
+            placeholder="調べたい食材や成分をカンマ区切りで入力（例: キャベツ, にんじん, 玉ねぎ, BHA）"
+          ></textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            type="button"
+            id="btn_check_ingredients"
+            class="btn-primary inline-flex items-center justify-center px-8 py-3.5 rounded-full text-white text-sm font-medium"
+          >
+            診断する
+          </button>
+        </div>
+
+        <div id="ingredients_result_wrapper" class="mt-4 border-t border-charcoal/10 pt-4 hidden">
+          <p class="text-sm text-charcoal/80 mb-3">あの子を守るためのアドバイスをお届けします。</p>
+          <ul id="ingredients_result_list" class="space-y-3 text-sm"></ul>
+          <div id="ingredients_recipe_cta_wrap" class="recipe-cta-bar mt-6 p-4 md:p-5 hidden" aria-live="polite">
+            <p class="text-sm font-bold text-charcoal mb-1 flex items-center gap-2">
+              <span class="inline-flex w-2 h-2 rounded-full theme-accent-bg shrink-0" aria-hidden="true"></span>
+              医師監修レシピ
+            </p>
+            <p class="text-xs text-charcoal/65 mb-4 leading-relaxed">OKと判定された食材について、レシピ一覧（プレースホルダー）へ誘導します。URLパラメータ <code class="text-[0.7rem] bg-white/80 px-1 rounded">?ingredient=</code> でフィルタ連携を想定しています。</p>
+            <div id="ingredients_recipe_cta_buttons" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Professional Supervision（専門家監修・E-E-A-T） -->
+    <section id="professional-supervision" class="section-spacing-b scroll-mt-24" aria-labelledby="expert-heading">
+      <div class="expert-section px-5 sm:px-8 md:px-10 py-8 md:py-10">
+        <p class="expert-section__label mb-2">Professional Supervision</p>
+        <h2 id="expert-heading" class="text-xl md:text-2xl font-bold text-charcoal mb-2">専門家による監修</h2>
+        <p class="text-sm text-charcoal/75 max-w-3xl mb-8 leading-relaxed">
+          掲載する栄養・安全性の解説は、獣医師およびペット栄養の専門家の監修方針に基づき編集しています（プロフィールはプレースホルダーです。公開前に実名・顔写真・略歴を差し替えてください）。
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <article class="expert-card">
+            <div class="expert-card__photo" role="img" aria-label="監修獣医師（写真プレースホルダー）">獣医</div>
+            <div class="p-5">
+              <p class="expert-card__role mb-1">監修獣医師</p>
+              <h3 class="text-lg font-bold text-charcoal mb-2">田中空 先生（仮名）</h3>
+              <p class="text-sm text-charcoal/78 leading-relaxed">
+                小型犬・猫の内科・皮膚科を専門とする臨床経験を想定した監修プロフィールです。手作り食と市販フードのハイブリッド給与の相談を多く扱う想定で、急性中毒・食品起因の疾患の公開情報にもとづき危険食材リストを監修。
+              </p>
+            </div>
+          </article>
+          <article class="expert-card">
+            <div class="expert-card__photo" role="img" aria-label="監修ペット栄養管理士（写真プレースホルダー）">栄養</div>
+            <div class="p-5">
+              <p class="expert-card__role mb-1">監修ペット栄養管理士</p>
+              <h3 class="text-lg font-bold text-charcoal mb-2">佐藤 美香（仮名）</h3>
+              <p class="text-sm text-charcoal/78 leading-relaxed">
+                犬猫の栄養要求量・レシピバランスの設計を担当。獣医療機関と連携し、肥満・腎臓ケアなど生活習慣病領域の食事指導経験あり。レシピの栄養コメントとFAQの医学的妥当性を確認。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ（アコーディオン・構造化データと連動） -->
+    <section id="faq" class="section-spacing-b scroll-mt-24" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="sim-intake-label mb-2">よくある質問</h2>
+      <p class="text-sm text-charcoal/75 mb-6 max-w-2xl">手作りごはん・フード併用・持病のある子の注意点など、検索されやすい疑問をまとめました。</p>
+      <div class="space-y-3 max-w-3xl">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger bg-white" id="faq_btn_1" aria-expanded="false" aria-controls="faq_panel_1">
+            手作りごはんとドッグフードの併用はできますか？
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-panel" id="faq_panel_1" role="region" aria-labelledby="faq_btn_1" hidden>
+            可能です。総カロリーと栄養バランスが崩れないよう、主食の割合を決めたうえで少量から試すのがおすすめです。持病やアレルギーがある場合は、必ずかかりつけの獣医師に相談してください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger bg-white" id="faq_btn_2" aria-expanded="false" aria-controls="faq_panel_2">
+            特定の持病がある場合、食材チェックだけで大丈夫ですか？
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-panel" id="faq_panel_2" role="region" aria-labelledby="faq_btn_2" hidden>
+            当サイトのチェックは一般的な情報提供です。腎臓病・膵炎・心疾患などは個体差が大きいため、診断や治療の代替にはなりません。処方食や薬との関係も含め、獣医師の指示を最優先してください。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger bg-white" id="faq_btn_3" aria-expanded="false" aria-controls="faq_panel_3">
+            猫と犬で注意する点は違いますか？
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-panel" id="faq_panel_3" role="region" aria-labelledby="faq_btn_3" hidden>
+            はい。タウリンやタンパク質の必要量、避けるべき食材の感度などが異なります。レシピや食材は対象ペットに合わせて選び、猫には牛乳や一部植物性タンパクの扱いにも注意が必要です。
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-trigger bg-white" id="faq_btn_4" aria-expanded="false" aria-controls="faq_panel_4">
+            初めて手作りを始めるとき、最初に何を確認すべきですか？
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="faq-panel" id="faq_panel_4" role="region" aria-labelledby="faq_btn_4" hidden>
+            ①かかりつけ医への相談 ②アレルゲンとなる食材の確認 ③加熱・骨・調味料の除去 ④総栄養のバランス（専門書や栄養ガイドライン参照）の順が安全です。
+          </div>
+        </div>
+      </div>
+      <p class="text-xs text-charcoal/55 mt-6"><a href="faq.html" class="theme-accent-link">その他のFAQはこちら</a></p>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="section-spacing-b scroll-mt-24" aria-labelledby="news-heading">
+      <h2 id="news-heading" class="sim-intake-label mb-4">最新情報</h2>
+      <ul class="news-list space-y-0 max-w-3xl border border-charcoal/10 rounded-2xl bg-white overflow-hidden divide-y divide-charcoal/8">
+        <li>
+          <a href="columns.html" class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3.5 hover:bg-charcoal/[0.03] transition-colors">
+            <time datetime="2026-03-01">2026.03.01</time>
+            <span class="text-sm font-medium text-charcoal">専門家コラム「春の皮膚ケアとオメガ脂肪酸」を公開予定</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#professional-supervision" class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3.5 hover:bg-charcoal/[0.03] transition-colors">
+            <time datetime="2026-02-15">2026.02.15</time>
+            <span class="text-sm font-medium text-charcoal">お買い物安心チェッカーを拡充（肉・魚・表記ゆれ対応）</span>
+          </a>
+        </li>
+        <li>
+          <a href="recipes.html" class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3.5 hover:bg-charcoal/[0.03] transition-colors">
+            <time datetime="2026-02-01">2026.02.01</time>
+            <span class="text-sm font-medium text-charcoal">医師監修レシピカテゴリのプレースホルダーを追加</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 掲示板ダミーリスト -->
+    <section class="section-spacing-b" aria-label="掲示板">
+      <h2 class="sim-intake-label">掲示板</h2>
+      <ul class="space-y-4">
+        <li>
+          <a href="#" id="link_board_item_1" class="block p-5 rounded-lg border border-charcoal/10 bg-white/50 hover:bg-white hover:border-charcoal/20 transition-colors duration-200">
+            <span class="text-charcoal/60 text-sm">2025.03.15</span>
+            <p class="mt-1 font-medium text-charcoal">サンプル投稿タイトルがここに入ります</p>
+            <p class="mt-1 text-sm text-charcoal/70 line-clamp-2">投稿の抜粋テキスト。掲示板のダミーリストとして1件表示しています。</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer mt-auto" role="contentinfo">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10 py-12 md:py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-10 xl:gap-14">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="index.html" class="inline-block mb-4 rounded-md ring-1 ring-charcoal/10">
+            <img src="logo.png" alt="Mona Palu" class="h-11 w-auto object-contain" width="120" height="44" />
+          </a>
+          <p class="footer-brand mb-2">Mona Palu</p>
+          <p class="footer-intro mb-5 max-w-md">
+            手作りごはんと栄養補完で、あの子の毎日を支える情報とツールをお届けします。家計・健康のシミュレーションからレシピ、コミュニティまで。
+          </p>
+          <p class="footer-col-title !mb-2">公式SNS</p>
+          <div class="footer-sns">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram（外部サイト）">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.2a4.8 4.8 0 1 0 .001 9.601A4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zm6.1-8.45a1.12 1.12 0 1 1-2.24 0 1.12 1.12 0 0 1 2.24 0zM12 2C9.55 2 9.25 2.01 8.29 2.05 6.37 2.12 5.12 3.37 5.05 5.29 5.01 6.25 5 6.55 5 9s.01 2.75.05 3.71c.07 1.92 1.32 3.17 3.24 3.24.96.04 1.26.05 3.71.05s2.75-.01 3.71-.05c1.92-.07 3.17-1.32 3.24-3.24.04-.96.05-1.26.05-3.71s-.01-2.75-.05-3.71c-.07-1.92-1.32-3.17-3.24-3.24C14.75 2.01 14.45 2 12 2zm0 15.45c-2.24 0-2.5-.01-3.38-.05-.97-.04-1.5-.21-1.85-.35-.46-.18-.79-.4-1.14-.75-.35-.35-.57-.68-.75-1.14-.14-.35-.31-.88-.35-1.85-.04-.88-.05-1.14-.05-3.38s.01-2.5.05-3.38c.04-.97.21-1.5.35-1.85.18-.46.4-.79.75-1.14.35-.35.68-.57 1.14-.75.35-.14.88-.31 1.85-.35.88-.04 1.14-.05 3.38-.05s2.5.01 3.38.05c.97.04 1.5.21 1.85.35.46.18.79.4 1.14.75.35.35.57.68.75 1.14.14.35.31.88.35 1.85.04.88.05 1.14.05 3.38s-.01 2.5-.05 3.38c-.04.97-.21 1.5-.35 1.85-.18.46-.4.79-.75 1.14-.35.35-.68.57-1.14.75-.35.14-.88.31-1.85.35-.88.04-1.14.05-3.38.05z"/></svg>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="X（旧Twitter・外部サイト）">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">メインメニュー</p>
+          <ul class="footer-link-list">
+            <li><a href="index.html#pet-life-simulator">健康・家計シミュレーター</a></li>
+            <li><a href="recipes.html">あの子のレシピ</a></li>
+            <li><a href="supplements.html">必須サプリ</a></li>
+            <li><a href="community.html">みんなの広場</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">サイトマップ</p>
+          <ul class="footer-link-list">
+            <li><a href="columns.html">専門家コラム</a></li>
+            <li><a href="company.html">Mona Paluについて</a></li>
+            <li><a href="index.html#professional-supervision">専門家監修について</a></li>
+            <li><a href="index.html#faq">よくある質問（トップ）</a></li>
+            <li><a href="index.html#news">最新情報</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">サポート</p>
+          <ul class="footer-link-list">
+            <li><a href="faq.html">よくある質問</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+            <li><a href="terms.html">利用規約</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-title">運営</p>
+          <ul class="footer-link-list">
+            <li><a href="company.html">運営会社・運営者情報</a></li>
+            <li><a href="seo-grade1.html">SEO Grade 1 に向けた取り組み</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-charcoal/10 mt-10 pt-6 text-center site-footer-copyright">
+        © 2026 Mona Palu - 愛犬の健康を24時間守る
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/mp-ingredients.js"></script>
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btnDog = document.getElementById('btn_dog');
+      const btnCat = document.getElementById('btn_cat');
+      const btnDogDrawer = document.getElementById('btn_dog_drawer');
+      const btnCatDrawer = document.getElementById('btn_cat_drawer');
+
+      const drawer = document.getElementById('drawer_nav');
+      const drawerOverlay = document.getElementById('drawer_overlay');
+      const btnNavOpen = document.getElementById('btn_nav_open');
+      const btnNavClose = document.getElementById('btn_nav_close');
+
+      function setMainColor(color) {
+        root.style.setProperty('--main-color', color);
+      }
+
+      function setPetMode(mode) {
+        document.body.classList.remove('pet-mode-dog', 'pet-mode-cat');
+        document.body.classList.add(mode === 'cat' ? 'pet-mode-cat' : 'pet-mode-dog');
+      }
+
+      setPetMode('dog');
+
+      if (btnDog) {
+        btnDog.addEventListener('click', function () {
+          setMainColor('#e67e51');
+          setPetMode('dog');
+        });
+      }
+
+      if (btnCat) {
+        btnCat.addEventListener('click', function () {
+          setMainColor('#9bc7f3');
+          setPetMode('cat');
+        });
+      }
+
+      function openDrawer() {
+        if (!drawer || !drawerOverlay) return;
+        drawer.classList.remove('drawer-closed');
+        drawer.classList.add('drawer-open');
+        drawer.setAttribute('aria-hidden', 'false');
+        drawerOverlay.classList.remove('pointer-events-none');
+        drawerOverlay.classList.add('pointer-events-auto');
+        drawerOverlay.style.opacity = '1';
+        drawerOverlay.setAttribute('aria-hidden', 'false');
+        if (btnNavOpen) btnNavOpen.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer || !drawerOverlay) return;
+        drawer.classList.remove('drawer-open');
+        drawer.classList.add('drawer-closed');
+        drawer.setAttribute('aria-hidden', 'true');
+        drawerOverlay.classList.add('pointer-events-none');
+        drawerOverlay.classList.remove('pointer-events-auto');
+        drawerOverlay.style.opacity = '0';
+        drawerOverlay.setAttribute('aria-hidden', 'true');
+        if (btnNavOpen) btnNavOpen.setAttribute('aria-expanded', 'false');
+      }
+
+      if (btnNavOpen) btnNavOpen.addEventListener('click', openDrawer);
+      if (btnNavClose) btnNavClose.addEventListener('click', closeDrawer);
+      if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+
+      if (btnDogDrawer) {
+        btnDogDrawer.addEventListener('click', function () {
+          setMainColor('#e67e51');
+          setPetMode('dog');
+          closeDrawer();
+        });
+      }
+
+      if (btnCatDrawer) {
+        btnCatDrawer.addEventListener('click', function () {
+          setMainColor('#9bc7f3');
+          setPetMode('cat');
+          closeDrawer();
+        });
+      }
+
+      document.querySelectorAll('#faq .faq-trigger').forEach(function (btn) {
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          document.querySelectorAll('#faq .faq-trigger').forEach(function (other) {
+            var oid = other.getAttribute('aria-controls');
+            var op = oid ? document.getElementById(oid) : null;
+            if (!op) return;
+            other.setAttribute('aria-expanded', 'false');
+            op.setAttribute('hidden', '');
+          });
+          if (!open) {
+            btn.setAttribute('aria-expanded', 'true');
+            panel.removeAttribute('hidden');
+          }
+        });
+      });
+
+      if (typeof MPIngredients === 'undefined') {
+        console.error('js/mp-ingredients.js を読み込めませんでした。');
+      }
+      const ingredientData = MPIngredients ? MPIngredients.buildIngredientData() : [];
+      var aliasExpansion = MPIngredients ? MPIngredients.aliasExpansion : [];
+
+      const input = document.getElementById('ingredients_input');
+      const resultWrapper = document.getElementById('ingredients_result_wrapper');
+      const resultList = document.getElementById('ingredients_result_list');
+      const checkButton = document.getElementById('btn_check_ingredients');
+
+      const negiKeywords = ['ねぎ', 'ネギ'];
+      const highRiskNames = [
+        '玉ねぎ', 'たまねぎ', '玉ネギ',
+        '赤玉ねぎ', '赤たまねぎ', '赤玉ネギ',
+        '小玉ねぎ', '小たまねぎ', '小玉ネギ',
+        '長ねぎ', '長ネギ',
+        '白ねぎ', '白ネギ',
+        '青ねぎ', '青ネギ',
+        '万能ねぎ', '万能ネギ',
+        '九条ねぎ', '九条ネギ',
+        'わけぎ', '分けぎ',
+        'あさつき', 'アサツキ',
+        'チャイブ',
+        'ニラ', 'にら',
+        'ニンニク', 'にんにく',
+        'らっきょう'
+      ];
+
+      const negiWarning = '赤血球を破壊し、命に関わる深刻な貧血を引き起こします。加熱しても、エキスが溶け出したスープでも絶対に与えないでください。';
+
+      function normalize(text) {
+        return (text || '').replace(/\s+/g, '').replace(/、/g, ',').trim();
+      }
+
+      function toHiragana(str) {
+        if (!str) return '';
+        var s = String(str).normalize('NFKC');
+        var out = '';
+        for (var i = 0; i < s.length; i++) {
+          var c = s.charCodeAt(i);
+          if (c >= 0x30a1 && c <= 0x30f6) {
+            out += String.fromCharCode(c - 0x60);
+          } else {
+            out += s.charAt(i);
+          }
+        }
+        return out.toLowerCase();
+      }
+
+      function normalizeForMatch(str) {
+        return toHiragana(String(str || '').trim());
+      }
+
+      function matchesToken(tokenNorm, candidateNorm) {
+        if (!tokenNorm || !candidateNorm) return false;
+        return tokenNorm === candidateNorm || tokenNorm.indexOf(candidateNorm) !== -1 || candidateNorm.indexOf(tokenNorm) !== -1;
+      }
+
+      function isNegiFamily(raw) {
+        var n = normalizeForMatch(raw);
+        if (!n) return false;
+        if (negiKeywords.some(function (kw) { return n.indexOf(normalizeForMatch(kw)) !== -1; })) return true;
+        return highRiskNames.some(function (name) {
+          var hn = normalizeForMatch(name);
+          return n.indexOf(hn) !== -1 || hn.indexOf(n) !== -1;
+        });
+      }
+
+      function findIngredientHit(rawToken) {
+        var tokenNorm = normalizeForMatch(rawToken);
+        if (!tokenNorm) return null;
+
+        var sorted = ingredientData.slice().sort(function (a, b) {
+          var la = (a.name + (a.aliases || []).join('')).length;
+          var lb = (b.name + (b.aliases || []).join('')).length;
+          return lb - la;
+        });
+
+        var i;
+        var j;
+        var entry;
+        var candidates;
+        var cn;
+        for (i = 0; i < sorted.length; i++) {
+          entry = sorted[i];
+          candidates = [entry.name].concat(entry.aliases || []);
+          for (j = 0; j < candidates.length; j++) {
+            cn = normalizeForMatch(candidates[j]);
+            if (matchesToken(tokenNorm, cn)) return entry;
+          }
+        }
+
+        for (i = 0; i < aliasExpansion.length; i++) {
+          var block = aliasExpansion[i];
+          for (j = 0; j < block.keys.length; j++) {
+            var kn = normalizeForMatch(block.keys[j]);
+            if (matchesToken(tokenNorm, kn)) {
+              var t;
+              for (t = 0; t < block.targets.length; t++) {
+                var hit = ingredientData.find(function (e) { return e.name === block.targets[t]; });
+                if (hit) return hit;
+              }
+            }
+          }
+        }
+        return null;
+      }
+
+      var recipeCtaWrap = document.getElementById('ingredients_recipe_cta_wrap');
+      var recipeCtaButtons = document.getElementById('ingredients_recipe_cta_buttons');
+
+      function diagnose(sourceText) {
+        if (!input || !resultWrapper || !resultList) return;
+        const value = normalize(sourceText);
+        if (!value) {
+          resultWrapper.classList.add('hidden');
+          resultList.innerHTML = '';
+          if (recipeCtaWrap) recipeCtaWrap.classList.add('hidden');
+          if (recipeCtaButtons) recipeCtaButtons.innerHTML = '';
+          return;
+        }
+
+        const rawItems = value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        if (rawItems.length === 0) {
+          resultWrapper.classList.add('hidden');
+          resultList.innerHTML = '';
+          if (recipeCtaWrap) recipeCtaWrap.classList.add('hidden');
+          if (recipeCtaButtons) recipeCtaButtons.innerHTML = '';
+          return;
+        }
+
+        resultList.innerHTML = '';
+        var okRecipeSlugs = [];
+        function medMsg(t) {
+          return MPIngredients && MPIngredients.withMedicalSuffix ? MPIngredients.withMedicalSuffix(t) : t;
+        }
+
+        rawItems.forEach(function (item) {
+          var negi = isNegiFamily(item);
+          var hit = findIngredientHit(item);
+          if (negi && !(hit && hit.name === '玉ねぎ' && hit.type === 'ng')) {
+            hit = null;
+          }
+
+          const li = document.createElement('li');
+          li.className = 'ingredient-result';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'flex items-center justify-between gap-3 mb-1.5';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'font-medium text-charcoal';
+          nameEl.textContent = item;
+
+          const badge = document.createElement('span');
+          badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium';
+
+          const message = document.createElement('p');
+          message.className = 'text-xs text-charcoal/80 leading-relaxed';
+
+          if (negi && !hit) {
+            badge.textContent = 'NG';
+            badge.classList.add('theme-accent-bg', 'text-white');
+            li.classList.add('ingredient-result--ng');
+            message.textContent = medMsg(negiWarning);
+          } else if (hit && hit.type === 'ng') {
+            badge.textContent = 'NG';
+            badge.classList.add('theme-accent-bg', 'text-white');
+            li.classList.add('ingredient-result--ng');
+            message.textContent = medMsg(hit.message) + ' 与えないようにしてあげると安心です。';
+          } else if (hit && hit.type === 'ok') {
+            badge.textContent = 'OK';
+            badge.classList.add('border', 'theme-accent-border', 'theme-accent-text', 'bg-white');
+            li.classList.add('ingredient-result--ok');
+            message.textContent = medMsg(hit.message) + ' あの子の体調や体質を見ながら、ちょうど良い量を探してあげてください。 ';
+            if (hit.name !== item) {
+              var ref = document.createElement('span');
+              ref.className = 'block mt-1 text-charcoal/60';
+              ref.textContent = '（データ上の該当：' + hit.name + '）';
+              message.appendChild(ref);
+            }
+            if (hit.slug) {
+              var seen = okRecipeSlugs.some(function (x) { return x.slug === hit.slug; });
+              if (!seen) okRecipeSlugs.push({ slug: hit.slug, name: hit.name });
+            }
+          } else {
+            badge.textContent = '要確認';
+            badge.classList.add('border', 'border-charcoal/25', 'text-charcoal/80', 'bg-white');
+            li.classList.add('ingredient-result--unknown');
+            message.textContent = medMsg('データベースに一致する食材が見つかりませんでした。大きな危険性がないものもありますが、体質には個体差があります。獣医師に相談し、少量から試してあげてください。');
+          }
+
+          titleRow.appendChild(nameEl);
+          titleRow.appendChild(badge);
+          li.appendChild(titleRow);
+          li.appendChild(message);
+          resultList.appendChild(li);
+        });
+
+        if (recipeCtaWrap && recipeCtaButtons) {
+          recipeCtaButtons.innerHTML = '';
+          if (okRecipeSlugs.length > 0) {
+            recipeCtaWrap.classList.remove('hidden');
+            okRecipeSlugs.forEach(function (x) {
+              var a = document.createElement('a');
+              a.href = 'recipe-detail.html?slug=' + encodeURIComponent(x.slug);
+              a.className = 'inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-semibold text-white theme-accent-bg hover:opacity-95 transition-opacity shadow-sm';
+              a.textContent = x.name + 'を使った医師監修レシピを見る';
+              recipeCtaButtons.appendChild(a);
+            });
+          } else {
+            recipeCtaWrap.classList.add('hidden');
+          }
+        }
+
+        resultWrapper.classList.remove('hidden');
+      }
+
+      if (checkButton && input) {
+        checkButton.addEventListener('click', function () {
+          diagnose(input.value);
+        });
+      }
+
+      const tagButtons = document.querySelectorAll('.ingredient-tag');
+      tagButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const ingredient = btn.getAttribute('data-ingredient') || '';
+          if (input) input.value = ingredient;
+          diagnose(ingredient);
+        });
+      });
+    })();
+
+    /**
+     * 生涯コスト・栄養シミュレーター（フェーズ1-A）
+     * 手作り概算: 体重1kgあたり1日15〜20円（スーパー食材）／生涯節約 = (月額差) × 12 × (15 - 年齢)
+     */
+    (function () {
+      var YEN_PER_KG_DAY_LOW = 15;
+      var YEN_PER_KG_DAY_HIGH = 20;
+      var YEN_PER_KG_DAY_MID = 17.5;
+      var LIFETIME_AGE_CAP = 15;
+
+      var MONTHLY_BAND_MID = {
+        band_lt_5k: 3500,
+        band_5k_10k: 7500,
+        band_10k_20k: 15000,
+        band_20k_plus: 28000
+      };
+
+      var FOOD_TYPE_LABEL = {
+        dry: 'ドライフード',
+        wet: 'ウェットフード',
+        frozen_d2c: '冷凍D2C（高級フード）',
+        homemade: '手作り',
+        other: 'その他・ミックス'
+      };
+
+      var form = document.getElementById('pet_life_sim_form');
+      var petBlocksContainer = document.getElementById('pet_life_sim_pet_blocks');
+      var karteNote = document.getElementById('pet_life_sim_karte_note');
+      var karteNoteDetail = document.getElementById('pet_life_sim_karte_note_detail');
+      var monthlySelect = document.getElementById('select_monthly_food_cost');
+      var resultEl = document.getElementById('pet_life_sim_result');
+      var outAgeWeight = document.getElementById('pet_sim_out_age_weight');
+      var outFoodSpend = document.getElementById('pet_sim_out_food_spend');
+      var outConcerns = document.getElementById('pet_sim_out_concerns');
+      var outHomemadeDailyRange = document.getElementById('pet_sim_homemade_daily_range');
+      var outHomemadeMonthly = document.getElementById('pet_sim_homemade_monthly');
+      var labelCurrentMonthly = document.getElementById('pet_sim_label_current_monthly');
+      var labelHomemadeMonthly = document.getElementById('pet_sim_label_homemade_monthly');
+      var barCurrent = document.getElementById('pet_sim_bar_current');
+      var barHomemade = document.getElementById('pet_sim_bar_homemade');
+      var bigSaveYear = document.getElementById('pet_sim_big_save_year');
+      var bigSaveLifetime = document.getElementById('pet_sim_big_save_lifetime');
+      var lifetimeMeta = document.getElementById('pet_sim_lifetime_meta');
+      var ratioList = document.getElementById('pet_sim_ratio_list');
+      var ingredientsWrap = document.getElementById('pet_sim_ingredients_wrap');
+      var captionCurrentMonthly = document.getElementById('pet_sim_caption_current_monthly');
+      var captionHomemadeMonthly = document.getElementById('pet_sim_caption_homemade_monthly');
+
+      function yen(n) {
+        return '約 ' + Math.round(n).toLocaleString('ja-JP') + ' 円';
+      }
+
+      /**
+       * @param {number} weightKg
+       * @param {number} currentMonthlyYen — 食費帯の代表月額
+       * @param {number} ageYears
+       */
+      function computeSimulator(weightKg, currentMonthlyYen, ageYears) {
+        var dailyLow = weightKg * YEN_PER_KG_DAY_LOW;
+        var dailyHigh = weightKg * YEN_PER_KG_DAY_HIGH;
+        var dailyMid = weightKg * YEN_PER_KG_DAY_MID;
+        var homemadeMonthlyMid = dailyMid * 30;
+        var monthlySave = Math.max(0, currentMonthlyYen - homemadeMonthlyMid);
+        var annualSave = monthlySave * 12;
+        var remainingYears = Math.max(0, LIFETIME_AGE_CAP - ageYears);
+        var lifetimeSave = monthlySave * 12 * remainingYears;
+        return {
+          dailyLow: dailyLow,
+          dailyHigh: dailyHigh,
+          dailyMid: dailyMid,
+          homemadeMonthlyMid: homemadeMonthlyMid,
+          monthlySave: monthlySave,
+          annualSave: annualSave,
+          lifetimeSave: lifetimeSave,
+          remainingYears: remainingYears
+        };
+      }
+
+      var RATIO_DELTAS = {
+        '涙やけ': { p: 2, f: -1, c: -1, o: 0 },
+        '毛並み・皮膚': { p: 1, f: 3, c: -4, o: 0 },
+        '肥満': { p: 0, f: -3, c: -2, o: 5 },
+        '偏食・食ムラ': { p: 1, f: 2, c: -3, o: 0 },
+        'アレルギー': { p: 2, f: 0, c: -2, o: 0 },
+        '関節・足腰': { p: 1, f: 2, c: -3, o: 0 }
+      };
+
+      var INGREDIENTS_BY_CONCERN = {
+        '涙やけ': ['白身魚（たら等）', 'じゃがいも（加熱）', 'かぼちゃ'],
+        '毛並み・皮膚': ['青魚（さば・いわし・少量）', '卵黄（少量）', 'にんじん'],
+        '肥満': ['ささみ', 'キャベツ', 'しめじ'],
+        '偏食・食ムラ': ['牛赤身（少量）', 'かぼちゃ', 'チーズ（少量）'],
+        'アレルギー': ['低アレルゲンたんぱく（鹿肉等・要相談）', 'ズッキーニ', '里芋'],
+        '関節・足腰': ['にんじん', '青魚（少量）', 'かぼちゃ']
+      };
+
+      var DEFAULT_INGREDIENTS = ['鶏むね肉', 'かぼちゃ', 'ブロッコリー'];
+
+      function buildNutritionRatios(concerns) {
+        var p = 32;
+        var f = 18;
+        var c = 38;
+        var o = 12;
+        concerns.forEach(function (key) {
+          var d = RATIO_DELTAS[key];
+          if (!d) return;
+          p += d.p;
+          f += d.f;
+          c += d.c;
+          o += d.o;
+        });
+        var sum = p + f + c + o;
+        if (sum <= 0) sum = 1;
+        var pPct = Math.round((p / sum) * 100);
+        var fPct = Math.round((f / sum) * 100);
+        var cPct = Math.round((c / sum) * 100);
+        var oPct = 100 - pPct - fPct - cPct;
+        if (oPct < 0) oPct = 0;
+        return { p: pPct, f: fPct, c: cPct, o: oPct };
+      }
+
+      function pickThreeIngredients(concerns) {
+        var out = [];
+        concerns.forEach(function (co) {
+          var arr = INGREDIENTS_BY_CONCERN[co];
+          if (!arr) return;
+          arr.forEach(function (x) {
+            if (out.indexOf(x) === -1) out.push(x);
+          });
+        });
+        DEFAULT_INGREDIENTS.forEach(function (x) {
+          if (out.length < 3 && out.indexOf(x) === -1) out.push(x);
+        });
+        return out.slice(0, 3);
+      }
+
+      if (!form || !resultEl || !petBlocksContainer) return;
+
+      function ageKeyToSimulatorYears(ageKey) {
+        if (ageKey == null || ageKey === '') return null;
+        var k = String(ageKey);
+        if (k === '0-3m') return 0.25;
+        if (k === '3-6m') return 0.45;
+        if (k === '6-12m') return 0.75;
+        if (k === '15+') return 15;
+        if (k === 'unknown') return null;
+        if (/^\d+$/.test(k)) {
+          var n = parseInt(k, 10);
+          if (n >= 0 && n <= 25) return n;
+        }
+        return null;
+      }
+
+      function getKartePets() {
+        var US = window.MPUserState;
+        if (!US || typeof US.getPets !== 'function') return [];
+        var pets = US.getPets();
+        return pets && pets.length ? pets : [];
+      }
+
+      function honorificForPet(p) {
+        if (!p || !p.name) return '';
+        var withHonorific = '';
+        if (window.MPPets && typeof window.MPPets.honorificPrefix === 'function') {
+          withHonorific = window.MPPets.honorificPrefix(p) || '';
+        }
+        if (!withHonorific) {
+          var base = String(p.name).trim();
+          if (p.species === 'cat') withHonorific = base + 'ちゃん';
+          else if (p.gender === 'male') withHonorific = base + 'くん';
+          else if (p.gender === 'female' || p.gender === 'neutered') withHonorific = base + 'ちゃん';
+          else withHonorific = base;
+        }
+        return withHonorific;
+      }
+
+      /**
+       * 各ペットのプロフィール（名前・年齢・体重）。見た目は従来の1グリッド構成と揃える。
+       */
+      function buildPetProfileGrid(index, count) {
+        var showHints = count < 2 || index === 0;
+        var grid = document.createElement('div');
+        grid.className =
+          'pet-sim-profile-grid grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2 sm:gap-x-4 lg:gap-x-5';
+
+        var inputClass =
+          'pet-sim-compact-input w-full min-h-0 rounded-xl bg-white px-3 py-2 text-base sm:text-sm text-charcoal placeholder-charcoal/40';
+
+        var nameWrap = document.createElement('div');
+        nameWrap.className = 'sim-field-panel pet-sim-panel-name space-y-2 sm:col-span-2';
+
+        var nameLabel = document.createElement('label');
+        nameLabel.htmlFor = 'pet_life_sim_name_' + index;
+        nameLabel.className = 'block sim-intake-label';
+        nameLabel.textContent = 'お名前（呼び名）';
+
+        var nameInputEl = document.createElement('input');
+        nameInputEl.type = 'text';
+        nameInputEl.id = 'pet_life_sim_name_' + index;
+        nameInputEl.name = 'pet_life_sim_name_' + index;
+        nameInputEl.setAttribute('autocomplete', 'nickname');
+        nameInputEl.maxLength = 40;
+        nameInputEl.placeholder = '例: モナ';
+        nameInputEl.className = inputClass;
+
+        nameWrap.appendChild(nameLabel);
+        nameWrap.appendChild(nameInputEl);
+        if (showHints) {
+          var nameHint = document.createElement('p');
+          nameHint.className = 'pet-sim-field-hint text-[0.65rem] text-charcoal/50';
+          nameHint.textContent =
+            '会員登録（カルテ）済みの場合、オスは「くん」、メスは「ちゃん」、猫は「ちゃん」が付いた呼び名で自動入力されます。';
+          nameWrap.appendChild(nameHint);
+        }
+        grid.appendChild(nameWrap);
+
+        var ageWrap = document.createElement('div');
+        ageWrap.className = 'sim-field-panel pet-sim-panel-inline space-y-1.5';
+
+        var ageLabel = document.createElement('label');
+        ageLabel.htmlFor = 'pet_age_years_' + index;
+        ageLabel.className = 'block sim-intake-label';
+        ageLabel.textContent = '年齢（歳）';
+
+        var ageInputEl = document.createElement('input');
+        ageInputEl.type = 'number';
+        ageInputEl.id = 'pet_age_years_' + index;
+        ageInputEl.name = 'pet_age_years_' + index;
+        ageInputEl.setAttribute('inputmode', 'decimal');
+        ageInputEl.min = '0';
+        ageInputEl.max = '25';
+        ageInputEl.step = '0.1';
+        ageInputEl.placeholder = '例: 3';
+        ageInputEl.className = inputClass;
+
+        ageWrap.appendChild(ageLabel);
+        ageWrap.appendChild(ageInputEl);
+        if (showHints) {
+          var ageHint = document.createElement('p');
+          ageHint.className = 'pet-sim-field-hint text-[0.65rem] text-charcoal/50';
+          ageHint.textContent = '生涯シミュレーションに使用します（15歳までの残り年数の目安）。';
+          ageWrap.appendChild(ageHint);
+        }
+        grid.appendChild(ageWrap);
+
+        var weightWrap = document.createElement('div');
+        weightWrap.className = 'sim-field-panel pet-sim-panel-inline space-y-1.5';
+
+        var weightLabel = document.createElement('label');
+        weightLabel.htmlFor = 'pet_weight_kg_' + index;
+        weightLabel.className = 'block sim-intake-label';
+        weightLabel.textContent = '体重（kg）';
+
+        var weightInputEl = document.createElement('input');
+        weightInputEl.type = 'number';
+        weightInputEl.id = 'pet_weight_kg_' + index;
+        weightInputEl.name = 'pet_weight_kg_' + index;
+        weightInputEl.setAttribute('inputmode', 'decimal');
+        weightInputEl.min = '0.1';
+        weightInputEl.max = '120';
+        weightInputEl.step = '0.1';
+        weightInputEl.placeholder = '例: 4.5';
+        weightInputEl.className = inputClass;
+
+        weightWrap.appendChild(weightLabel);
+        weightWrap.appendChild(weightInputEl);
+        grid.appendChild(weightWrap);
+
+        return grid;
+      }
+
+      function fillPetBlockFromPet(index, p) {
+        var nameEl = document.getElementById('pet_life_sim_name_' + index);
+        var ageEl = document.getElementById('pet_age_years_' + index);
+        var weightEl = document.getElementById('pet_weight_kg_' + index);
+        if (nameEl && p.name) nameEl.value = honorificForPet(p);
+        if (ageEl) {
+          var y = ageKeyToSimulatorYears(p.ageKey);
+          if (y != null) ageEl.value = String(y);
+        }
+        if (weightEl && typeof p.weightKg === 'number' && p.weightKg > 0 && p.weightKg <= 120) {
+          weightEl.value = String(p.weightKg);
+        }
+      }
+
+      function syncPetLifeSimPetBlocks() {
+        var pets = getKartePets();
+        var count = pets.length >= 2 ? pets.length : 1;
+        petBlocksContainer.innerHTML = '';
+        for (var i = 0; i < count; i++) {
+          var block = document.createElement('div');
+          block.className = 'pet-sim-pet-block';
+          block.setAttribute('data-pet-index', String(i));
+          block.setAttribute('role', 'group');
+          var titleId = 'pet_life_sim_block_title_' + i;
+          block.setAttribute('aria-labelledby', titleId);
+
+          var title = document.createElement('h3');
+          title.id = titleId;
+          title.className = 'pet-sim-pet-block__title sim-intake-label';
+          title.textContent = count >= 2 ? String(i + 1) + '匹目のプロフィール' : 'お名前・年齢・体重';
+
+          block.appendChild(title);
+          block.appendChild(buildPetProfileGrid(i, count));
+          petBlocksContainer.appendChild(block);
+        }
+        if (karteNoteDetail) {
+          if (pets.length >= 2) {
+            karteNoteDetail.textContent =
+              'マイページに登録した ' +
+              pets.length +
+              ' 匹分のお名前・年齢区分・体重を、それぞれの枠に自動入力しました。別の条件で試すときは、そのまま書き換えてください。';
+          } else if (pets.length === 1) {
+            karteNoteDetail.textContent =
+              'マイページに登録したお名前・年齢区分・体重を自動入力しました。別の条件で試すときは、そのまま書き換えてください。';
+          } else {
+            karteNoteDetail.textContent = '';
+          }
+        }
+        if (karteNote) {
+          if (pets.length) karteNote.classList.remove('hidden');
+          else karteNote.classList.add('hidden');
+        }
+        for (var j = 0; j < pets.length && j < count; j++) {
+          fillPetBlockFromPet(j, pets[j]);
+        }
+      }
+
+      function formatNamePartForJoinedTitle(s) {
+        var t = String(s).trim();
+        if (!t) return '';
+        if (/ちゃん$|くん$/.test(t)) return t;
+        return t + 'さん';
+      }
+
+      function buildReportTitleFromNames(names) {
+        var parts = [];
+        for (var i = 0; i < names.length; i++) {
+          var px = formatNamePartForJoinedTitle(names[i]);
+          if (px) parts.push(px);
+        }
+        if (!parts.length) return '健康・家計 診断レポート';
+        return parts.join('・') + 'の 健康・家計 診断レポート';
+      }
+
+      syncPetLifeSimPetBlocks();
+      window.addEventListener('mpuserdatachange', syncPetLifeSimPetBlocks);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var bandKey = monthlySelect && monthlySelect.value;
+        var currentMonthly = bandKey ? MONTHLY_BAND_MID[bandKey] : null;
+
+        var foodRadio = form.querySelector('input[name="main_food_type"]:checked');
+        var foodType = foodRadio ? foodRadio.value : '';
+
+        var blocks = petBlocksContainer.querySelectorAll('.pet-sim-pet-block');
+        var nPets = blocks.length;
+        if (nPets < 1) {
+          alert('プロフィール欄を表示できませんでした。ページを再読み込みしてください。');
+          return;
+        }
+
+        var petsInput = [];
+        for (var bi = 0; bi < nPets; bi++) {
+          var ageEl = document.getElementById('pet_age_years_' + bi);
+          var weightEl = document.getElementById('pet_weight_kg_' + bi);
+          var nameEl = document.getElementById('pet_life_sim_name_' + bi);
+          var age = parseFloat(ageEl && ageEl.value);
+          var w = parseFloat(weightEl && weightEl.value);
+          if (ageEl && (isNaN(age) || age < 0 || age > 25)) {
+            ageEl.focus();
+            alert(String(bi + 1) + '匹目：年齢を 0〜25 歳の範囲で入力してください。');
+            return;
+          }
+          if (!weightEl || !w || w < 0.1 || w > 120) {
+            if (weightEl) weightEl.focus();
+            alert(String(bi + 1) + '匹目：体重を 0.1〜120 kg の範囲で入力してください。');
+            return;
+          }
+          petsInput.push({
+            age: age,
+            w: w,
+            name: nameEl && nameEl.value ? String(nameEl.value).trim() : ''
+          });
+        }
+
+        if (!foodType) {
+          alert('現在の主食タイプを選択してください。');
+          return;
+        }
+        if (!bandKey || currentMonthly == null) {
+          if (monthlySelect) monthlySelect.focus();
+          alert('現在の月間食費（概算）を選択してください。');
+          return;
+        }
+
+        var concerns = [];
+        form.querySelectorAll('input[name="concern"]:checked').forEach(function (cb) {
+          concerns.push(cb.value);
+        });
+
+        var perPetShare = currentMonthly / nPets;
+        var sumHomemadeMonthly = 0;
+        var sumAnnualSave = 0;
+        var sumLifetimeSave = 0;
+        var sumDailyLow = 0;
+        var sumDailyHigh = 0;
+        var ageWeightLines = [];
+        var namesForTitle = [];
+
+        for (var pi = 0; pi < nPets; pi++) {
+          var row = petsInput[pi];
+          var calcOne = computeSimulator(row.w, perPetShare, row.age);
+          sumHomemadeMonthly += calcOne.homemadeMonthlyMid;
+          sumAnnualSave += calcOne.annualSave;
+          sumLifetimeSave += calcOne.lifetimeSave;
+          sumDailyLow += calcOne.dailyLow;
+          sumDailyHigh += calcOne.dailyHigh;
+          var ageWeightLine =
+            row.age.toLocaleString('ja-JP', { maximumFractionDigits: 1 }) +
+            ' 歳 / ' +
+            row.w.toLocaleString('ja-JP', { maximumFractionDigits: 1 }) +
+            ' kg';
+          ageWeightLines.push(row.name ? row.name + ' · ' + ageWeightLine : ageWeightLine);
+          if (row.name) namesForTitle.push(row.name);
+        }
+
+        var foodLabel = FOOD_TYPE_LABEL[foodType] || foodType;
+        var spendLabel = monthlySelect.options[monthlySelect.selectedIndex].text;
+
+        if (captionCurrentMonthly) {
+          captionCurrentMonthly.textContent =
+            nPets > 1 ? '世帯の月額（代表値）' : '現在の月額（代表値）';
+        }
+        if (captionHomemadeMonthly) {
+          captionHomemadeMonthly.textContent =
+            nPets > 1 ? '手作り 月額（合算・中央値）' : '手作り 月額（中央値）';
+        }
+
+        var reportTitle = document.getElementById('pet_sim_report_title');
+        if (reportTitle) {
+          reportTitle.textContent = buildReportTitleFromNames(namesForTitle);
+        }
+
+        if (outAgeWeight) {
+          outAgeWeight.textContent = ageWeightLines.join('\n');
+        }
+        if (outFoodSpend) {
+          if (nPets > 1) {
+            outFoodSpend.textContent =
+              foodLabel +
+              ' / ' +
+              spendLabel +
+              '（世帯代表 ' +
+              yen(currentMonthly) +
+              '・1頭あたり約 ' +
+              yen(perPetShare) +
+              '）';
+          } else {
+            outFoodSpend.textContent = foodLabel + ' / ' + spendLabel + '（代表 ' + yen(currentMonthly) + '）';
+          }
+        }
+        if (outConcerns) {
+          outConcerns.textContent = concerns.length ? concerns.join('、') : '特になし';
+        }
+
+        if (outHomemadeDailyRange) {
+          if (nPets > 1) {
+            outHomemadeDailyRange.textContent =
+              '合計 1日あたり 約 ' +
+              Math.round(sumDailyLow).toLocaleString('ja-JP') +
+              ' 〜 ' +
+              Math.round(sumDailyHigh).toLocaleString('ja-JP') +
+              ' 円（各子の体重 × 15〜20円/kg の合算）';
+          } else {
+            var row0 = petsInput[0];
+            var calc0 = computeSimulator(row0.w, perPetShare, row0.age);
+            outHomemadeDailyRange.textContent =
+              '1日あたり 約 ' +
+              Math.round(calc0.dailyLow).toLocaleString('ja-JP') +
+              ' 〜 ' +
+              Math.round(calc0.dailyHigh).toLocaleString('ja-JP') +
+              ' 円（体重 ' +
+              row0.w.toLocaleString('ja-JP', { maximumFractionDigits: 1 }) +
+              ' kg × 15〜20円/kg）';
+          }
+        }
+        if (outHomemadeMonthly) outHomemadeMonthly.textContent = yen(sumHomemadeMonthly);
+
+        var maxBar = Math.max(currentMonthly, sumHomemadeMonthly, 1);
+        var pctCur = Math.round((currentMonthly / maxBar) * 100);
+        var pctHm = Math.round((sumHomemadeMonthly / maxBar) * 100);
+        if (labelCurrentMonthly) labelCurrentMonthly.textContent = yen(currentMonthly);
+        if (labelHomemadeMonthly) labelHomemadeMonthly.textContent = yen(sumHomemadeMonthly);
+        if (barCurrent) barCurrent.style.width = pctCur + '%';
+        if (barHomemade) barHomemade.style.width = pctHm + '%';
+
+        if (bigSaveYear) bigSaveYear.textContent = yen(sumAnnualSave);
+        if (bigSaveLifetime) bigSaveLifetime.textContent = yen(sumLifetimeSave);
+        if (lifetimeMeta) {
+          if (nPets > 1) {
+            lifetimeMeta.textContent =
+              nPets +
+              ' 匹それぞれで「（世帯の月間食費帯の代表値 ÷ ' +
+              nPets +
+              '）− その子の手作り月額」を算出し、（15歳 − 各子の年齢）年分を積み上げて合算した目安です。※仮';
+          } else if (petsInput[0]) {
+            var calcSingle = computeSimulator(petsInput[0].w, currentMonthly, petsInput[0].age);
+            if (calcSingle.remainingYears <= 0) {
+              lifetimeMeta.textContent =
+                'シミュレーション上の残年数（15歳までの目安）が 0 のため、生涯累計は 0 円表示です。長寿の子には別シナリオを今後追加予定。';
+            } else {
+              lifetimeMeta.textContent =
+                '計算式：（現在の月額 − 手作り月額）× 12ヶ月 × ' +
+                calcSingle.remainingYears +
+                '年（15歳 − 現在 ' +
+                petsInput[0].age.toLocaleString('ja-JP', { maximumFractionDigits: 1 }) +
+                ' 歳）※仮';
+            }
+          }
+        }
+
+        var ratios = buildNutritionRatios(concerns);
+        if (ratioList) {
+          ratioList.innerHTML = '';
+          var items = [
+            ['たんぱく質（P）', ratios.p],
+            ['脂質（F）', ratios.f],
+            ['炭水化物源（C）', ratios.c],
+            ['食物繊維・ビタミン・ミネラル等', ratios.o]
+          ];
+          items.forEach(function (row) {
+            var li = document.createElement('li');
+            li.textContent = row[0] + ' … おおよそ ' + row[1] + '% 前後（プレースホルダー）';
+            ratioList.appendChild(li);
+          });
+        }
+
+        if (ingredientsWrap) {
+          ingredientsWrap.innerHTML = '';
+          pickThreeIngredients(concerns).forEach(function (name) {
+            var span = document.createElement('span');
+            span.className = 'sim-ingredient-pill';
+            span.textContent = name;
+            ingredientsWrap.appendChild(span);
+          });
+        }
+
+        resultEl.classList.remove('hidden');
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    })();
+  </script>
+
+</body>
+</html>

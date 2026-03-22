@@ -1,0 +1,509 @@
+/**
+ * 専門家コラム：一覧2カラム・チップ・カード・記事本文タイポ
+ */
+:root {
+  --mp-col-terracotta: #e67e51;
+  --mp-col-ink: #2a2420;
+  --mp-col-muted: rgba(42, 36, 32, 0.68);
+}
+
+.mp-col-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .mp-col-page {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+.mp-col-hero {
+  margin-bottom: 1.5rem;
+}
+
+.mp-col-hero__title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--mp-col-ink);
+  margin: 0 0 0.5rem;
+}
+
+.mp-col-hero__lead {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--mp-col-muted);
+  margin: 0;
+  max-width: 40rem;
+}
+
+/* 今、注目のタグ */
+.mp-col-spotlight {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, rgba(230, 126, 81, 0.08), rgba(255, 252, 248, 0.95));
+  border: 1px solid rgba(230, 126, 81, 0.2);
+}
+
+.mp-col-spotlight__label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--mp-col-terracotta);
+  margin: 0 0 0.55rem;
+}
+
+.mp-col-spotlight__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.mp-col-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 36, 32, 0.12);
+  background: #fff;
+  color: #3d3630;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.mp-col-chip:hover {
+  border-color: color-mix(in srgb, var(--mp-col-terracotta) 45%, #ccc);
+  color: var(--mp-col-terracotta);
+}
+
+.mp-col-chip.is-active {
+  background: var(--mp-col-terracotta);
+  border-color: var(--mp-col-terracotta);
+  color: #fff;
+}
+
+/* 2カラム */
+.mp-col-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .mp-col-layout {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 2.5rem;
+  }
+}
+
+.mp-col-main {
+  min-width: 0;
+}
+
+.mp-col-side {
+  min-width: 0;
+}
+
+.mp-col-side-card {
+  background: #fff;
+  border: 1px solid rgba(42, 36, 32, 0.08);
+  border-radius: 0.85rem;
+  padding: 1rem 1.05rem 1.1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+}
+
+.mp-col-side-card__title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(42, 36, 32, 0.45);
+  margin: 0 0 0.65rem;
+  text-transform: uppercase;
+}
+
+.mp-col-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  border: 1px solid rgba(42, 36, 32, 0.12);
+  border-radius: 0.5rem;
+  font-family: inherit;
+}
+
+.mp-col-search:focus {
+  outline: 2px solid color-mix(in srgb, var(--mp-col-terracotta) 40%, transparent);
+  outline-offset: 1px;
+}
+
+.mp-col-tag-cloud {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mp-col-tag-cloud button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  color: #333;
+  font-family: inherit;
+}
+
+.mp-col-tag-cloud button:hover {
+  background: rgba(230, 126, 81, 0.08);
+  color: var(--mp-col-terracotta);
+}
+
+.mp-col-tag-cloud__count {
+  font-size: 0.7rem;
+  color: rgba(42, 36, 32, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-col-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--mp-col-muted);
+  font-size: 0.9rem;
+}
+
+/* 記事カード */
+.mp-col-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mp-col-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(42, 36, 32, 0.1);
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+
+@media (min-width: 560px) {
+  .mp-col-card {
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  }
+}
+
+.mp-col-card:hover {
+  box-shadow: 0 12px 36px rgba(230, 126, 81, 0.12);
+  border-color: color-mix(in srgb, var(--mp-col-terracotta) 28%, transparent);
+}
+
+.mp-col-card__media {
+  position: relative;
+  min-height: 140px;
+  background: linear-gradient(145deg, #ebe8e4, #f5f2ed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 560px) {
+  .mp-col-card__media {
+    min-height: 100%;
+  }
+}
+
+.mp-col-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mp-col-card__placeholder {
+  font-size: 2.25rem;
+  opacity: 0.35;
+}
+
+.mp-col-card__badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.5rem;
+  border-radius: 0.35rem;
+  background: var(--mp-col-terracotta);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.mp-col-card__body {
+  padding: 1rem 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.mp-col-card__meta {
+  font-size: 0.72rem;
+  color: var(--mp-col-muted);
+  font-weight: 600;
+}
+
+.mp-col-card__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--mp-col-ink);
+  margin: 0;
+}
+
+.mp-col-card__excerpt {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--mp-col-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.mp-col-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+}
+
+.mp-col-card__tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.35rem;
+  background: rgba(230, 126, 81, 0.1);
+  color: color-mix(in srgb, var(--mp-col-terracotta) 85%, #333);
+  border: 1px solid rgba(230, 126, 81, 0.2);
+}
+
+/* 記事詳細 */
+.mp-col-article {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.mp-col-article__hero {
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  min-height: 180px;
+  background: linear-gradient(145deg, #ebe8e4, #f8f5f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  opacity: 0.4;
+}
+
+.mp-col-article__badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.35rem;
+  background: var(--mp-col-terracotta);
+  color: #fff;
+  margin-bottom: 0.65rem;
+}
+
+.mp-col-article__title {
+  font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--mp-col-ink);
+  margin: 0 0 0.75rem;
+}
+
+.mp-col-article__meta {
+  font-size: 0.8125rem;
+  color: var(--mp-col-muted);
+  margin-bottom: 1.35rem;
+  font-weight: 600;
+}
+
+.mp-col-article__body {
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  color: #333;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 639px) {
+  .mp-col-article__body {
+    font-size: 1rem;
+    line-height: 1.88;
+  }
+}
+
+.mp-col-article__body p {
+  margin: 0 0 1.35rem;
+}
+
+.mp-col-article__body p:last-child {
+  margin-bottom: 0;
+}
+
+.mp-col-article__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1.5rem 0 0;
+}
+
+.mp-col-recipe-cta {
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(160deg, rgba(230, 126, 81, 0.12), rgba(255, 252, 248, 0.98));
+  border: 1px dashed color-mix(in srgb, var(--mp-col-terracotta) 45%, transparent);
+}
+
+.mp-col-recipe-cta__title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem;
+  color: var(--mp-col-ink);
+}
+
+.mp-col-recipe-cta__text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--mp-col-muted);
+  margin: 0 0 1rem;
+}
+
+.mp-col-recipe-cta__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mp-col-recipe-cta__links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--mp-col-terracotta);
+  color: #fff;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.mp-col-recipe-cta__links a:hover {
+  filter: brightness(1.05);
+}
+
+.mp-col-back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--mp-col-terracotta);
+  text-decoration: none;
+}
+
+.mp-col-back:hover {
+  text-decoration: underline;
+}
+
+/* レシピ詳細：関連コラム */
+.mp-recipe-related-columns {
+  margin: 2rem 0 0;
+  padding: 1.25rem 1.15rem 1.35rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid rgba(230, 126, 81, 0.22);
+  box-shadow: 0 8px 28px rgba(230, 126, 81, 0.06);
+}
+
+.mp-recipe-related-columns__label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--main-color, #e67e51);
+  margin: 0 0 0.5rem;
+}
+
+.mp-recipe-related-columns__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 1rem;
+  color: #3d3318;
+}
+
+.mp-recipe-related-columns__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mp-recipe-related-columns__list a {
+  display: block;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 252, 248, 0.9);
+  border: 1px solid rgba(201, 162, 39, 0.2);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mp-recipe-related-columns__list a:hover {
+  border-color: color-mix(in srgb, var(--main-color, #e67e51) 40%, transparent);
+  box-shadow: 0 4px 14px rgba(166, 124, 0, 0.1);
+}
+
+.mp-recipe-related-columns__item-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #3d3318;
+  margin: 0 0 0.2rem;
+}
+
+.mp-recipe-related-columns__item-meta {
+  font-size: 0.7rem;
+  color: rgba(60, 50, 30, 0.65);
+  font-weight: 600;
+}

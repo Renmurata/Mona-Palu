@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "antioxidant-gut-dog",
+      "name": "抗酸化・腸内環境サポート（ルテイン・乳酸菌）",
+      "image": "",
+      "mainIngredients": "ルテイン、ゼアキサンチン、乳酸菌、ビタミンE",
+      "effects": "涙やけの補助、酸化ストレス対策、腸内フローラのサポート（獣医師相談のうえ）",
+      "targetTags": ["tear", "gut"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "omega3-salmon",
+      "name": "サーモンオイル（オメガ3・EPA/DHA）",
+      "image": "",
+      "mainIngredients": "魚油（EPA・DHA）、ビタミンE",
+      "effects": "被毛のツヤ・皮膚バランス、抗炎症の補助",
+      "targetTags": ["coat", "tear", "omega"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "joint-gs-ch",
+      "name": "関節ケア（グルコサミン・コンドロイチン）",
+      "image": "",
+      "mainIngredients": "グルコサミン、コンドロイチン、MSM（製品により異なります）",
+      "effects": "シニアや運動量の多い子の関節の健康維持をサポート",
+      "targetTags": ["joint", "senior10"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "senior-antioxidant",
+      "name": "シニア向けアンチエイジング（抗酸化ビタミン）",
+      "image": "",
+      "mainIngredients": "ビタミンC・E、コエンザイムQ10 等（製品により異なります）",
+      "effects": "加齢に伴う酸化ストレスの補助",
+      "targetTags": ["senior10", "antiage"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "cat-taurine",
+      "name": "猫用 タウリン配合サプリ",
+      "image": "",
+      "mainIngredients": "L-タウリン",
+      "effects": "心筋・視機能に関わる必須アミノ酸の補完（手作り食では特に要検討）",
+      "targetTags": ["cat", "taurine"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "cat-urinary",
+      "name": "猫用 下部尿路ケア（クランベリー・pHサポート）",
+      "image": "",
+      "mainIngredients": "クランベリー抽出物、N-アセチルグルコサミン 等",
+      "effects": "尿路の健康維持を目的とした製品が多い（処方食との併用は獣医師へ）",
+      "targetTags": ["cat", "urinary"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "probiotic-general",
+      "name": "プロバイオティクス（腸内細菌）",
+      "image": "",
+      "mainIngredients": "Enterococcus・Bifidobacterium 等（菌株は製品により異なります）",
+      "effects": "軟便・便秘傾向の補助、腸内環境のサポート",
+      "targetTags": ["gut", "tear"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    },
+    {
+      "id": "multivitamin-base",
+      "name": "総合ビタミン・ミネラル（手作り食向け）",
+      "image": "",
+      "mainIngredients": "カルシウム、微量元素、ビタミン群（製品により異なります）",
+      "effects": "手作りごはんで不足しがちな栄養の補完の土台に",
+      "targetTags": ["base"],
+      "detailUrl": "https://www.amazon.co.jp/",
+      "detailLabel": "詳細を見る（外部・例）"
+    }
+  ]
+}

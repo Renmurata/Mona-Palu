@@ -1,0 +1,92 @@
+/**
+ * みんなの広場（掲示板）— カード・スレッド・サイドバー
+ */
+.mp-com-cat-card {
+  border-radius: 14px;
+  border: 1px solid rgba(51, 51, 51, 0.1);
+  background: rgba(255, 255, 255, 0.85);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mp-com-cat-card:hover {
+  border-color: color-mix(in srgb, var(--main-color, #e67e51) 35%, rgba(51, 51, 51, 0.12));
+  box-shadow: 0 8px 24px rgba(230, 126, 81, 0.08);
+}
+.mp-com-thread-card {
+  border-radius: 12px;
+  border: 1px solid rgba(51, 51, 51, 0.08);
+  background: #fffefb;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mp-com-thread-card:hover {
+  border-color: rgba(230, 126, 81, 0.25);
+  box-shadow: 0 6px 20px rgba(230, 126, 81, 0.07);
+}
+.mp-com-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(230, 126, 81, 0.1);
+  color: rgba(51, 51, 51, 0.88);
+  border: 1px solid rgba(230, 126, 81, 0.2);
+  white-space: nowrap;
+  max-width: 100%;
+}
+.mp-com-badge--dog {
+  background: rgba(196, 92, 62, 0.12);
+  border-color: rgba(196, 92, 62, 0.22);
+}
+.mp-com-badge--cat {
+  background: rgba(90, 130, 180, 0.12);
+  border-color: rgba(90, 130, 180, 0.22);
+}
+.mp-com-badge--multi {
+  background: rgba(120, 90, 160, 0.1);
+  border-color: rgba(120, 90, 160, 0.2);
+}
+.mp-com-prose {
+  line-height: 1.75;
+  word-break: break-word;
+}
+.mp-com-prose a {
+  color: var(--main-color, #e67e51);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.mp-com-prose a:hover {
+  opacity: 0.9;
+}
+.mp-com-sidebar {
+  border-radius: 14px;
+  border: 1px solid rgba(51, 51, 51, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+}
+.mp-com-img-thumb {
+  border-radius: 10px;
+  border: 1px solid rgba(51, 51, 51, 0.08);
+  max-height: 200px;
+  width: auto;
+  max-width: 100%;
+  object-fit: cover;
+}
+.mp-com-filter-pill {
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid rgba(51, 51, 51, 0.15);
+  background: #fff;
+  color: rgba(51, 51, 51, 0.85);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mp-com-filter-pill:hover {
+  border-color: rgba(230, 126, 81, 0.35);
+}
+.mp-com-filter-pill.is-active {
+  background: var(--main-color, #e67e51);
+  border-color: var(--main-color, #e67e51);
+  color: #fff;
+}

@@ -1,0 +1,314 @@
+/**
+ * お気に入りレシピ：ハート・モーダル・マイページカード
+ */
+
+/* --- レシピ詳細：タイトル行＋ハート --- */
+.mp-recipe-title-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin: 0 0 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.mp-recipe-title-row .mp-recipe-h1 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding-right: 0.25rem;
+}
+
+.mp-recipe-fav-btn {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 12px rgba(44, 24, 16, 0.1);
+  cursor: pointer;
+  color: rgba(90, 70, 50, 0.45);
+  line-height: 0;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mp-recipe-fav-btn:hover {
+  color: color-mix(in srgb, var(--main-color, #e67e51) 65%, #888);
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(230, 126, 81, 0.18);
+}
+
+.mp-recipe-fav-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color, #e67e51) 35%, transparent);
+}
+
+.mp-recipe-fav-btn .mp-recipe-fav-btn__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.mp-recipe-fav-btn .mp-recipe-fav-btn__heart {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.22s ease, stroke 0.22s ease, transform 0.22s ease;
+}
+
+.mp-recipe-fav-btn.is-favorite {
+  color: var(--main-color, #e67e51);
+}
+
+.mp-recipe-fav-btn.is-favorite .mp-recipe-fav-btn__heart {
+  fill: var(--main-color, #e67e51);
+  stroke: var(--main-color, #e67e51);
+}
+
+.mp-recipe-fav-btn--pop {
+  animation: mp-fav-pop 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+.recipe-card-shell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recipe-card-shell > .recipe-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.recipe-card-shell.is-hidden {
+  display: none !important;
+}
+
+.recipe-card-shell .mp-recipe-fav-btn--list {
+  position: absolute;
+  z-index: 4;
+  top: 0.45rem;
+  left: 0.45rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14);
+}
+
+.recipe-card-shell .mp-recipe-fav-btn--list .mp-recipe-fav-btn__icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+@keyframes mp-fav-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  65% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- 未ログイン誘導モーダル --- */
+.mp-fav-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.mp-fav-modal[hidden] {
+  display: none !important;
+}
+
+.mp-fav-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 16, 12, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.mp-fav-modal__box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.35rem 1.25rem 1.15rem;
+  border-radius: 1rem;
+  background: #fffdf9;
+  border: 2px solid color-mix(in srgb, var(--main-color, #e67e51) 45%, transparent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.mp-fav-modal__title {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #3d2e22;
+}
+
+.mp-fav-modal__text {
+  margin: 0 0 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(51, 40, 30, 0.82);
+}
+
+.mp-fav-modal__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mp-fav-modal__primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  background: linear-gradient(165deg, var(--main-color, #e67e51), #c45a32);
+  box-shadow: 0 6px 18px rgba(230, 126, 81, 0.35);
+}
+
+.mp-fav-modal__primary:hover {
+  filter: brightness(1.03);
+}
+
+.mp-fav-modal__secondary {
+  min-height: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: rgba(51, 40, 30, 0.65);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.mp-fav-modal__close-x {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #444;
+}
+
+.mp-fav-modal__close-x:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* --- マイページ：保存レシピカード --- */
+.mp-fav-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 480px) {
+  .mp-fav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mp-fav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: linear-gradient(145deg, rgba(255, 252, 245, 1), rgba(255, 245, 228, 0.5));
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+.mp-fav-card:hover {
+  border-color: color-mix(in srgb, var(--main-color, #e67e51) 50%, rgba(201, 162, 39, 0.5));
+  box-shadow: 0 6px 20px rgba(166, 124, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.mp-fav-card__name {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #3d3318;
+}
+
+.mp-fav-card__go {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--main-color, #e67e51);
+}
+
+.mp-my-favorites-empty {
+  margin: 0;
+  padding: 0.85rem 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: rgba(51, 40, 30, 0.78);
+  text-align: center;
+  background: rgba(255, 252, 245, 0.9);
+  border-radius: 0.65rem;
+  border: 1px dashed rgba(201, 162, 39, 0.4);
+}
+
+.mp-my-favorites-empty a {
+  color: var(--main-color, #e67e51);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

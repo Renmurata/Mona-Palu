@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mona Palu 会員登録。愛犬カルテを作るとレシピの分量が自動で最適化。30秒で完了。">
+  <title>会員登録（愛犬カルテ） | Mona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <link rel="stylesheet" href="css/mp-breadcrumbs.css">
+  <link rel="stylesheet" href="css/mp-signup-karte.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { offwhite: '#FDFCF9', charcoal: '#333333' },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --main-color: #e67e51;
+      --header-bg: #1a1a1a;
+      --header-text: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col font-serif">
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth" aria-current="page">新規会員登録</a>
+        <button type="button" id="btn_nav_open" class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0" aria-label="メニューを開く" aria-controls="drawer_nav" aria-expanded="false">
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="drawer_overlay" class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="drawer_nav" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button type="button" id="btn_nav_close" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors" aria-label="メニューを閉じる">×</button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full" aria-current="page">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 w-full">
+    <div class="mp-karte">
+      <div id="mp-breadcrumb-mount" data-bc='[{"name":"ホーム","path":"index.html"},{"name":"会員登録（愛犬カルテ）","path":"signup.html"}]'></div>
+      <script src="js/mp-breadcrumbs.js"></script>
+
+      <p class="mp-karte__catch">あの子専用の Mona Palu を始めよう</p>
+      <p class="mp-karte__sub">30秒で完了。愛犬のカルテを作ると、全てのレシピが自動で最適な分量に計算されます。データはこの端末（LocalStorage）に保存され、パスワードは保存しません。</p>
+
+      <div class="mp-karte-steps" role="list" aria-label="登録の進捗">
+        <div class="mp-karte-step is-current" role="listitem">
+          <span class="mp-karte-step__num">STEP 1</span>
+          飼い主様
+        </div>
+        <div class="mp-karte-step" role="listitem">
+          <span class="mp-karte-step__num">STEP 2</span>
+          家族のカルテ
+        </div>
+        <div class="mp-karte-step" role="listitem">
+          <span class="mp-karte-step__num">STEP 3</span>
+          完了
+        </div>
+      </div>
+
+      <p id="mp_karte_micro" class="mp-karte-micro is-quiet" aria-live="polite">まずは飼い主様のアカウントから。30秒ほどで完了です！</p>
+
+      <div id="mp_karte_saving" class="mp-karte-saving-overlay" hidden>
+        <p class="mp-karte-saving-overlay__label">保存中…</p>
+        <div class="mp-karte-saving-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <form id="mp_karte_form" novalidate>
+        <!-- Step 1 -->
+        <div id="mp_karte_panel_1" class="mp-karte-panel">
+          <h2 class="mp-karte-legend">STEP 1：アカウント設定</h2>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_owner_nickname">ニックネーム<span class="req" aria-hidden="true">＊</span></label>
+            <input class="mp-karte-input" type="text" id="mp_owner_nickname" name="owner_nickname" autocomplete="nickname" required placeholder="例：もなママ" maxlength="40" />
+          </div>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_owner_email">メールアドレス<span class="req" aria-hidden="true">＊</span></label>
+            <input class="mp-karte-input" type="email" id="mp_owner_email" name="owner_email" autocomplete="email" inputmode="email" required placeholder="example@email.com" />
+          </div>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_owner_password">パスワード<span class="req" id="mp_owner_password_req" aria-hidden="true">＊</span></label>
+            <input class="mp-karte-input" type="password" id="mp_owner_password" name="owner_password" autocomplete="new-password" required minlength="8" placeholder="8文字以上" />
+            <p class="mp-karte-hint" id="mp_owner_password_hint">セキュリティのため、パスワードは端末の LocalStorage には保存されません。</p>
+          </div>
+
+          <div class="mp-karte-actions mp-karte-actions--single">
+            <button type="button" class="mp-karte-btn mp-karte-btn--primary" id="mp_karte_btn_next">次へ：愛犬の情報</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="mp_karte_panel_2" class="mp-karte-panel" hidden>
+          <h2 class="mp-karte-legend" id="mp_karte_panel2_title">STEP 2：家族のカルテ</h2>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_dog_name">名前<span class="req" aria-hidden="true">＊</span></label>
+            <input class="mp-karte-input" type="text" id="mp_dog_name" name="dog_name" autocomplete="off" required placeholder="例：モナ" maxlength="30" />
+          </div>
+
+          <fieldset class="mp-karte-field border-0 p-0 m-0">
+            <legend class="mp-karte-label">種別<span class="req" aria-hidden="true">＊</span></legend>
+            <div class="mp-karte-seg mp-karte-seg--two" role="radiogroup" aria-label="犬か猫か">
+              <label>
+                <input type="radio" name="pet_species" value="dog" checked required />
+                <span>犬</span>
+              </label>
+              <label>
+                <input type="radio" name="pet_species" value="cat" />
+                <span>猫</span>
+              </label>
+            </div>
+            <p class="mp-karte-hint" id="mp_species_rer_hint">
+              犬の分量係数は安静時エネルギー要求量の体重比 <code class="text-[0.65rem] bg-charcoal/5 px-1 rounded">(体重÷5kg)<sup>0.75</sup></code> に近い形で計算します。
+            </p>
+          </fieldset>
+
+          <div id="mp_cat_care_hint" class="mp-karte-field rounded-lg border border-amber-200/80 bg-amber-50/90 px-3 py-2.5 text-sm leading-relaxed text-charcoal/85" hidden>
+            <p class="font-bold text-amber-900/90 mb-1">猫さん向けのポイント</p>
+            <ul class="list-disc pl-4 space-y-1 m-0">
+              <li><strong>タウリン</strong>：猫は必須アミノ酸です。心臓・筋肉のために、手作り食では十分量を獣医師と相談のうえサプリ等で補いましょう。</li>
+              <li><strong>水分</strong>：元々水分摂取が少なくなりがちです。スープ系レシピやウェット寄せの給与で、脱水に注意してください。</li>
+            </ul>
+          </div>
+
+          <fieldset class="mp-karte-field border-0 p-0 m-0">
+            <legend class="mp-karte-label">性別<span class="req" aria-hidden="true">＊</span></legend>
+            <div class="mp-karte-seg mp-karte-seg--two" role="radiogroup" aria-label="ペットの性別">
+              <label>
+                <input type="radio" name="dog_gender" value="male" required />
+                <span>オス</span>
+              </label>
+              <label>
+                <input type="radio" name="dog_gender" value="female" />
+                <span>メス</span>
+              </label>
+            </div>
+            <p class="mp-karte-hint">犬はオス＝「くん」、メス＝「ちゃん」。猫は「ちゃん」で表示します。</p>
+          </fieldset>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_dog_breed_select" id="mp_breed_label">犬種<span class="req" aria-hidden="true">＊</span></label>
+            <select class="mp-karte-select" id="mp_dog_breed_select" name="dog_breed" required>
+              <option value="">選んでください</option>
+            </select>
+            <p class="mp-karte-hint" id="mp_breed_hint">犬種をリストから選べます。</p>
+          </div>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_dog_weight">体重（kg）<span class="req" aria-hidden="true">＊</span></label>
+            <input class="mp-karte-input" type="number" id="mp_dog_weight" name="dog_weight" inputmode="decimal" step="0.1" min="0.1" max="120" required placeholder="例：5.2" />
+            <p class="mp-karte-hint" id="mp_weight_hint">レシピの分量計算の基準になります（小数点第1位まで）</p>
+          </div>
+
+          <div class="mp-karte-field">
+            <label class="mp-karte-label" for="mp_dog_age_select">誕生日・年齢（区分）<span class="req" aria-hidden="true">＊</span></label>
+            <select class="mp-karte-select" id="mp_dog_age_select" name="dog_age" required>
+              <option value="">選んでください</option>
+              <option value="0-3m">生後〜3ヶ月頃</option>
+              <option value="3-6m">生後3〜6ヶ月頃</option>
+              <option value="6-12m">生後6ヶ月〜1歳未満</option>
+              <option value="1">1歳頃</option>
+              <option value="2">2歳頃</option>
+              <option value="3">3歳頃</option>
+              <option value="4">4歳頃</option>
+              <option value="5">5歳頃</option>
+              <option value="6">6歳頃</option>
+              <option value="7">7歳頃</option>
+              <option value="8">8歳頃</option>
+              <option value="9">9歳頃</option>
+              <option value="10">10歳頃</option>
+              <option value="11">11歳頃</option>
+              <option value="12">12歳頃</option>
+              <option value="13">13歳頃</option>
+              <option value="14">14歳頃</option>
+              <option value="15+">15歳以上（シニア）</option>
+              <option value="unknown">わからない</option>
+            </select>
+          </div>
+
+          <fieldset class="mp-karte-field border-0 p-0 m-0">
+            <legend class="mp-karte-label">お悩み（複数選択可）</legend>
+            <div class="mp-karte-chips">
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_tear" name="concern_tear" />
+                <span>涙やけ</span>
+              </label>
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_diet" name="concern_diet" />
+                <span>ダイエット</span>
+              </label>
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_picky" name="concern_picky" />
+                <span>偏食</span>
+              </label>
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_coat" name="concern_coat" />
+                <span>毛並み</span>
+              </label>
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_joint" name="concern_joint" />
+                <span>関節ケア</span>
+              </label>
+              <label class="mp-karte-chip">
+                <input type="checkbox" id="mp_concern_senior" name="concern_senior" />
+                <span>シニア</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="mp-karte-actions">
+            <button type="button" class="mp-karte-btn mp-karte-btn--ghost" id="mp_karte_btn_back">戻る</button>
+            <button type="submit" class="mp-karte-btn mp-karte-btn--primary" id="mp_karte_btn_submit">カルテを保存して始める</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Step 3（フォーム外：完了画面の誤送信防止） -->
+      <div id="mp_karte_panel_3" class="mp-karte-panel" hidden>
+        <div class="mp-karte-done">
+          <div class="mp-karte-done__icon" aria-hidden="true">✓</div>
+          <p class="mp-karte-done__celebrate">カルテが完成しました！</p>
+          <p class="mp-karte-done__title">
+            登録ありがとう！今日から<span id="mp_karte_thank_name"></span>専用の Mona Palu がスタートします
+          </p>
+          <p class="mp-karte-done__note" id="mp_karte_done_note">まもなくマイページへ移動します。</p>
+          <div class="mp-karte-progress" aria-hidden="true">
+            <div class="mp-karte-progress__bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-global-nav.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script src="js/mp-signup-karte.js"></script>
+</body>
+</html>

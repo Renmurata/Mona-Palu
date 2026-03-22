@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="獣医師監修の犬向け手作りレシピ。食材マスターと連動した分量計算と栄養解説。">
+  <title>レシピ詳細 | Mona Palu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/mp-global-nav.css">
+  <link rel="stylesheet" href="css/mp-breadcrumbs.css">
+  <link rel="stylesheet" href="css/mp-recipe-detail.css">
+  <link rel="stylesheet" href="css/mp-supplements-personal.css">
+  <link rel="stylesheet" href="css/mp-columns.css">
+  <link rel="stylesheet" href="css/mp-favorites.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { offwhite: '#FDFCF9', charcoal: '#333333' },
+          fontFamily: {
+            sans: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+            serif: ['"Noto Serif JP"', '"Hiragino Mincho ProN"', '"Yu Mincho"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { --main-color: #e67e51; --header-bg: #1a1a1a; --header-text: #ffffff; --footer-bg: #f2e8df; }
+    html { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  </style>
+</head>
+<body class="bg-offwhite text-charcoal min-h-screen antialiased flex flex-col">
+  <header class="site-header sticky top-0 z-50">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 header-bar-row flex items-center justify-between w-full gap-3 sm:gap-4 min-w-0">
+      <div class="header-brand shrink-0 min-w-0 pr-1 sm:pr-2">
+        <a href="index.html" class="header-logo-link" aria-label="Mona Palu トップへ">
+          <img src="logo.png" alt="" class="header-logo-img rounded-full" width="120" height="120" decoding="async" />
+        </a>
+        <p class="header-tagline">犬猫の手作りご飯・おやつのレシピならMona Palu</p>
+      </div>
+      <nav class="header-nav-main nav-serif" aria-label="サイト内メニュー">
+        <a href="recipes.html" class="nav-link transition-colors">あの子のレシピ</a>
+        <a href="supplements.html" class="nav-link transition-colors">必須サプリ</a>
+        <a href="columns.html" class="nav-link transition-colors">専門家コラム</a>
+        <a href="community.html" class="nav-link transition-colors">掲示板</a>
+      </nav>
+      <div class="header-actions flex-nowrap">
+        <a href="login.html" class="hidden xl:inline-flex btn-pill btn-header-outline btn-header-auth">ログイン</a>
+        <a href="signup.html" class="hidden xl:inline-flex btn-pill btn-solid btn-header-auth">新規会員登録</a>
+        <button type="button" id="btn_nav_open" class="btn-hamburger xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-md transition-colors shrink-0" aria-label="メニューを開く" aria-controls="drawer_nav" aria-expanded="false">
+          <span class="sr-only">メニュー</span>
+          <span class="relative inline-block w-6 h-4">
+            <span class="hamburger-line absolute inset-x-0 top-0 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px]"></span>
+            <span class="hamburger-line absolute inset-x-0 bottom-0 h-[1px]"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="drawer_overlay" class="fixed inset-0 z-40 bg-black/20 opacity-0 pointer-events-none transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="drawer_nav" class="fixed top-0 right-0 z-50 h-full w-72 max-w-[82%] bg-offwhite shadow-xl border-l border-charcoal/10 drawer-closed transition-transform duration-200 ease-out flex flex-col" aria-hidden="true">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-charcoal/10">
+      <span class="nav-serif text-charcoal/80">メニュー</span>
+      <button type="button" id="btn_nav_close" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-charcoal/15 bg-white/70 text-charcoal hover:bg-white transition-colors" aria-label="メニューを閉じる">×</button>
+    </div>
+    <nav class="flex-1 px-5 py-5 flex flex-col gap-6">
+      <p class="text-xs font-bold text-charcoal/45 uppercase tracking-wider px-0.5">メニュー</p>
+      <ul class="space-y-4 nav-serif -mt-2">
+        <li><a href="recipes.html" class="block text-charcoal">あの子のレシピ</a></li>
+        <li><a href="supplements.html" class="block text-charcoal">必須サプリ</a></li>
+        <li><a href="columns.html" class="block text-charcoal">専門家コラム</a></li>
+        <li><a href="community.html" class="block text-charcoal">掲示板</a></li>
+        <li><a href="index.html#pet-life-simulator" class="block text-charcoal/80">健康・家計シミュレーター</a></li>
+      </ul>
+      <div class="border-t border-charcoal/10 pt-5 space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <a href="login.html" class="btn-pill btn-outline w-full">ログイン</a>
+          <a href="signup.html" class="btn-pill btn-solid w-full">新規会員登録</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn_dog_drawer" class="btn-pill btn-outline w-full">犬用</button>
+          <button type="button" id="btn_cat_drawer" class="btn-pill btn-outline w-full">猫用</button>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 w-full font-serif">
+    <div id="mp_recipe_root" class="mp-recipe-layout">
+      <div id="mp-breadcrumb-mount" data-bc='[{"name":"ホーム","path":"index.html"},{"name":"あの子のレシピ","path":"recipes.html"},{"name":"レシピ詳細","path":"recipe-detail.html"}]'></div>
+      <script src="js/mp-breadcrumbs.js"></script>
+      <div id="mp_recipe_body">
+      <p class="mp-recipe-back"><a href="recipes.html">← レシピ一覧へ戻る</a></p>
+
+      <div class="mp-recipe-grid">
+        <div class="mp-recipe-main">
+          <header>
+            <div class="mp-recipe-title-row" id="mp_recipe_fav_wrap" hidden>
+              <h1 class="mp-recipe-h1" id="mp_recipe_h1">レシピ詳細</h1>
+              <button
+                type="button"
+                class="mp-recipe-fav-btn"
+                id="mp_recipe_fav_btn"
+                aria-pressed="false"
+                aria-label="お気に入りに保存"
+              >
+                <span class="sr-only">お気に入り</span>
+                <svg
+                  class="mp-recipe-fav-btn__icon"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    class="mp-recipe-fav-btn__heart"
+                    d="M12 21.35l-1.05-.95C5.4 15.36 2 12.11 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A5.98 5.98 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.61-3.4 6.86-8.95 11.9L12 21.35z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="times-row" id="mp_recipe_times" aria-live="polite"></div>
+            <p class="mp-recipe-intro" id="mp_recipe_intro">読み込み中…</p>
+          </header>
+
+          <div class="mp-recipe-hero" aria-hidden="false">
+            <img id="mp_recipe_hero_img" class="hidden w-full h-full object-cover" src="" alt="" width="1200" height="750" />
+            <div class="mp-recipe-hero-placeholder" id="mp_recipe_hero_ph">
+              レシピ写真プレースホルダー
+              <span class="font-normal text-xs mt-2 block opacity-80">公開時に差し替えてください</span>
+            </div>
+          </div>
+
+          <section class="mp-portion" aria-labelledby="portion-label">
+            <p id="portion-label" class="mp-portion-label">あの子のサイズで計算</p>
+            <div class="mp-portion-buttons" role="group" aria-label="体重別の分量係数">
+              <button type="button" class="mp-portion-btn" data-kg="3" aria-pressed="false">超小型（3kg）</button>
+              <button type="button" class="mp-portion-btn" data-kg="5" aria-pressed="true">小型（5kg）基準</button>
+              <button type="button" class="mp-portion-btn" data-kg="10" aria-pressed="false">中型（10kg）</button>
+              <button type="button" class="mp-portion-btn" data-kg="20" aria-pressed="false">大型（20kg）</button>
+              <button type="button" class="mp-portion-btn mp-portion-btn--personal" id="mp_portion_personal" hidden data-personal="1" aria-pressed="false">あの子専用</button>
+            </div>
+            <p class="mp-portion-hint" id="mp_recipe_portion_hint">
+              係数は安静時エネルギー要求量（RER）の体重比 <code class="text-[0.65rem] bg-charcoal/5 px-1 rounded">(体重÷5kg)<sup>0.75</sup></code> に近い形で自動計算しています。個体差・運動量・去勢の有無で必要カロリーは変わるため、与えすぎに注意し獣医師に相談してください。
+            </p>
+          </section>
+
+          <section aria-labelledby="ing-heading">
+            <div id="mp_recipe_personal_card" class="mp-recipe-personal-card" hidden>
+              <p class="mp-recipe-personal-card__badge" aria-hidden="true">MY DOG</p>
+              <p class="mp-recipe-personal-card__title" id="mp_recipe_personal_title"></p>
+              <p class="mp-recipe-personal-card__lead" id="mp_recipe_personal_lead">
+                タップで表示モードを切り替えられます。下の材料リストも連動します。
+              </p>
+              <div
+                class="mp-recipe-personal-dual"
+                role="group"
+                aria-label="主食かトッピングかの分量表示"
+              >
+                <div
+                  class="mp-recipe-personal-col mp-recipe-personal-col--main is-selected"
+                  id="mp_recipe_personal_col_main"
+                  data-sub="main"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="true"
+                >
+                  <h3 class="mp-recipe-personal-col__head">
+                    主食として
+                    <span class="mp-recipe-personal-col__sub">（これだけで1食分）</span>
+                  </h3>
+                  <ul class="mp-recipe-personal-col__list" id="mp_recipe_personal_list_main"></ul>
+                </div>
+                <div
+                  class="mp-recipe-personal-col mp-recipe-personal-col--top"
+                  id="mp_recipe_personal_col_top"
+                  data-sub="topping"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="false"
+                >
+                  <h3 class="mp-recipe-personal-col__head">
+                    トッピングとして
+                    <span class="mp-recipe-personal-col__sub">（いつものごはんにプラス）</span>
+                  </h3>
+                  <ul class="mp-recipe-personal-col__list" id="mp_recipe_personal_list_topping"></ul>
+                </div>
+              </div>
+              <div
+                class="mp-recipe-personal-batch"
+                id="mp_recipe_personal_batch"
+                role="group"
+                aria-label="作り置きの食数"
+              >
+                <p class="mp-recipe-personal-batch__label">作り置き（まとめて作る）</p>
+                <div class="mp-recipe-personal-batch__btns">
+                  <button type="button" class="mp-recipe-batch-btn is-active" data-meals="1" aria-pressed="true">
+                    1食分
+                  </button>
+                  <button type="button" class="mp-recipe-batch-btn" data-meals="3" aria-pressed="false">
+                    3食分
+                  </button>
+                  <button type="button" class="mp-recipe-batch-btn" data-meals="5" aria-pressed="false">
+                    5食分
+                  </button>
+                  <button type="button" class="mp-recipe-batch-btn" data-meals="7" aria-pressed="false">
+                    1週間分<span class="mp-recipe-batch-btn__sub">(7食)</span>
+                  </button>
+                </div>
+              </div>
+              <div class="mp-recipe-personal-advice" id="mp_recipe_personal_advice" aria-live="polite"></div>
+              <div
+                id="mp_recipe_cat_advice"
+                class="mp-recipe-cat-advice"
+                hidden
+                role="region"
+                aria-label="猫向けの注意"
+              >
+                <p class="mp-recipe-cat-advice__title">猫さんの手作りごはんのヒント</p>
+                <ul class="mp-recipe-cat-advice__list">
+                  <li><strong>タウリン</strong>は猫に必須です。不足しないよう獣医師と相談し、必要に応じてサプリで補いましょう。</li>
+                  <li><strong>水分</strong>は常に意識して。スープ系やウェット寄せのメニューで脱水を防ぎましょう。</li>
+                </ul>
+              </div>
+              <p class="mp-recipe-personal-card__eer">
+                ※この分量は安静時エネルギー要求量（RER）に基づいた目安です。体調に合わせて調整してください。
+              </p>
+            </div>
+            <h2 id="ing-heading" class="mp-recipe-section-title">
+              <span id="mp_recipe_ing_heading">材料（1食分・計算後）</span>
+            </h2>
+            <p class="mp-recipe-ing-hint" id="mp_recipe_ing_mode_hint" hidden></p>
+            <ul class="mp-recipe-ing-list" id="mp_recipe_ing_list"></ul>
+            <div class="mp-recipe-ing-actions">
+              <button type="button" class="mp-recipe-copy-btn" id="mp_recipe_copy_list">
+                この分量をコピーして買い物へ行く
+              </button>
+            </div>
+            <p class="mp-recipe-life-tip" id="mp_recipe_life_tip" role="status" aria-live="polite" hidden></p>
+          </section>
+
+          <section class="mp-recipe-eeat" aria-labelledby="eeat-heading">
+            <p class="mp-recipe-eeat-label">Evidence · Nutrition</p>
+            <h2 id="eeat-heading" class="mp-recipe-eeat-heading">獣医師監修：栄養学の視点（なぜこの食材か）</h2>
+            <div class="mp-recipe-eeat-body" id="mp_recipe_eeat_body"></div>
+          </section>
+
+          <section aria-labelledby="steps-heading">
+            <h2 id="steps-heading" class="mp-recipe-section-title">調理工程（安全性の一次情報）</h2>
+            <div id="mp_recipe_steps"></div>
+          </section>
+
+          <section
+            id="mp_recipe_related_columns_section"
+            class="mp-recipe-related-columns"
+            aria-labelledby="mp-recipe-related-columns-heading"
+            hidden
+          >
+            <p class="mp-recipe-related-columns__label">Column · Expert</p>
+            <h2 id="mp-recipe-related-columns-heading" class="mp-recipe-related-columns__title">
+              このレシピに関連するコラム
+            </h2>
+            <ul class="mp-recipe-related-columns__list" id="mp_recipe_related_columns_list"></ul>
+          </section>
+
+          <section
+            class="mp-recipe-supp-bottom-wrap"
+            aria-labelledby="mp-recipe-supp-bottom-heading"
+          >
+            <div id="mp_recipe_supplements_bottom"></div>
+          </section>
+        </div>
+
+        <aside class="mp-recipe-side" aria-label="レシピ関連情報">
+          <div class="mp-recipe-side-card">
+            <p class="mp-recipe-side-card__label">Supervision</p>
+            <div class="mp-recipe-vet">
+              <div class="mp-recipe-vet__photo" role="img" aria-hidden="true">獣医</div>
+              <div>
+                <p class="mp-recipe-vet__role">監修獣医師（プレースホルダー）</p>
+                <p class="mp-recipe-vet__name">Mona Palu 監修チーム</p>
+                <p class="mp-recipe-vet__bio">
+                  手作り食・市販フードのハイブリッド給与や、食品起因疾患の公開情報に基づく危険食材の整理を監修しています。実名・写真は公開前に差し替えてください。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mp-recipe-side-card">
+            <p class="mp-recipe-side-card__label">このレシピで期待できること</p>
+            <p class="text-xs text-charcoal/55 mb-2">ingredientMaster のタグと連動</p>
+            <div class="mp-recipe-tags" id="mp_recipe_effects"></div>
+          </div>
+
+          <div class="mp-recipe-side-card">
+            <p class="mp-recipe-side-card__label">このレシピにプラスしたいサプリ</p>
+            <div id="mp_recipe_supplements"></div>
+            <p class="text-xs text-charcoal/50 mt-3">
+              <a href="supplements.html" class="text-[var(--main-color)] font-semibold underline underline-offset-2">必須サプリ一覧へ</a>
+            </p>
+          </div>
+        </aside>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="mp-recipe-toast" id="mp_recipe_toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <div id="mp_fav_login_modal" class="mp-fav-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mp_fav_modal_title">
+    <div class="mp-fav-modal__backdrop" aria-hidden="true"></div>
+    <div class="mp-fav-modal__box">
+      <button type="button" class="mp-fav-modal__close-x" data-mp-fav-modal-close aria-label="閉じる">×</button>
+      <h2 id="mp_fav_modal_title" class="mp-fav-modal__title">カルテを作ってレシピを保存しませんか？</h2>
+      <p class="mp-fav-modal__text">
+        会員登録（愛犬カルテ）で体重や年齢を登録すると、お気に入りの保存や、あの子専用の分量表示もご利用いただけます。
+      </p>
+      <div class="mp-fav-modal__actions">
+        <a href="signup.html?next=recipe" class="mp-fav-modal__primary" data-mp-fav-signup>会員登録（無料）へ</a>
+        <button type="button" class="mp-fav-modal__secondary" data-mp-fav-modal-close>あとで</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/mp-karte-storage.js"></script>
+  <script src="js/mp-pets.js"></script>
+  <script src="js/mp-user-state.js"></script>
+  <script src="js/mp-favorite-recipes.js"></script>
+  <script src="js/mp-global-nav.js"></script>
+  <script src="js/mp-nav-current.js"></script>
+  <script src="js/mp-ingredients.js"></script>
+  <script src="js/mp-columns-data.js"></script>
+  <script src="js/mp-recipe-detail-data.js"></script>
+  <script src="js/mp-supplements-recommend.js"></script>
+  <script src="js/mp-recipe-detail-page.js"></script>
+</body>
+</html>
